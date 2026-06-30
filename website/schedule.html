@@ -1,0 +1,1030 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><script>
+(function(){
+  var t = localStorage.getItem('cl2026-theme') ||
+          ((window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light');
+  document.documentElement.setAttribute('data-theme', t);
+})();
+</script>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Schedule & Registration · Champions League 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;700;800;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+/* ── DESIGN TOKENS (matches existing site) ── */
+:root{
+  --bg:#f5f4f0; --surface:#fff; --border:#e2e0d9;
+  --text:#111110; --muted:#6b6960;
+  --blue:#1a3fa8; --gold:#d4a017;
+  --green:#16a34a; --red:#dc2626;
+  --final-bg:#fffbe6;
+  --nav:68px; --r:8px; --rl:14px;
+  --ease:.22s cubic-bezier(.4,0,.2,1);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+a{text-decoration:none;color:inherit}
+ul{list-style:none}
+
+/* ── NAV (unchanged from existing site) ── */
+.site-header{position:fixed;top:0;left:0;right:0;z-index:999;height:var(--nav);background:rgba(245,244,240,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+.nav-inner{max-width:1200px;margin:0 auto;padding:0 24px;height:100%;display:flex;align-items:center;justify-content:space-between}
+.logo{display:flex;align-items:center;gap:10px}
+.logo-icon{width:34px;height:34px;background:var(--blue);border-radius:50%;display:flex;align-items:center;justify-content:center}
+.logo-icon svg{width:16px;height:16px;fill:#fff}
+.logo-name{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:1.1rem;text-transform:uppercase;letter-spacing:.04em}
+.logo-name span{color:var(--gold)}
+.nav-links{display:flex;gap:4px}
+.nav-links a{padding:7px 15px;border-radius:6px;font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:.9rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);transition:var(--ease)}
+.nav-links a:hover{background:var(--border);color:var(--text)}
+.nav-links a.active{background:var(--blue);color:#fff}
+.burger{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:8px}
+.burger span{display:block;width:22px;height:2px;background:var(--text);border-radius:2px}
+
+/* ── PAGE ── */
+.page{padding-top:var(--nav)}
+.page-hero{background:#111110;padding:60px 24px 50px}
+.page-hero .inner{max-width:1200px;margin:0 auto}
+.page-hero .label{font-family:'Barlow Condensed',sans-serif;font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:8px}
+.page-hero h1{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:clamp(2.4rem,6vw,5rem);text-transform:uppercase;color:#fff;line-height:1;margin-bottom:8px}
+.page-hero p{color:rgba(255,255,255,.55);font-size:1rem}
+.section{max-width:1200px;margin:0 auto;padding:48px 24px 72px}
+
+/* ── PHASE TABS ── */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:32px}
+.tab{padding:8px 20px;border-radius:20px;border:1px solid var(--border);background:var(--surface);font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:.88rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);cursor:pointer;transition:var(--ease)}
+.tab:hover{background:var(--border);color:var(--text)}
+.tab.active{background:var(--blue);color:#fff;border-color:var(--blue)}
+.phase{display:none}
+.phase.active{display:block}
+
+/* ── SCHEDULE TABLE (unchanged) ── */
+.tbl-wrap{overflow-x:auto;border-radius:var(--rl);border:1px solid var(--border);background:var(--surface);box-shadow:0 2px 12px rgba(0,0,0,.06)}
+table{width:100%;border-collapse:collapse;font-size:.92rem}
+thead{background:#111110;color:rgba(255,255,255,.6)}
+thead th{padding:13px 16px;text-align:left;font-family:'Barlow Condensed',sans-serif;font-size:.76rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap}
+tbody tr{border-bottom:1px solid var(--border);transition:background var(--ease)}
+tbody tr:last-child{border-bottom:none}
+tbody tr:nth-child(even){background:rgba(0,0,0,.018)}
+tbody tr:hover{background:rgba(26,63,168,.05)}
+tbody tr.final-row{background:var(--final-bg)!important}
+tbody tr.final-row td{font-weight:600}
+tbody tr.final-row:hover{background:#fff3c0!important}
+td{padding:13px 16px;vertical-align:middle;color:var(--text);white-space:nowrap}
+td.teams{white-space:normal;min-width:200px}
+.score{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:1rem;color:var(--blue);letter-spacing:.04em}
+.score.tbd{color:var(--muted)}
+.stadium{color:var(--muted);font-size:.85rem;white-space:normal;min-width:140px}
+.badge{display:inline-block;padding:3px 9px;border-radius:12px;font-size:.72rem;font-weight:600;letter-spacing:.05em;text-transform:uppercase;white-space:nowrap}
+.badge.played  {background:rgba(0,150,80,.1);color:#006838}
+.badge.upcoming{background:rgba(26,63,168,.09);color:var(--blue)}
+.badge.final   {background:rgba(212,160,23,.15);color:#7a5800;border:1px solid rgba(212,160,23,.35)}
+.legend{display:flex;gap:20px;flex-wrap:wrap;margin-top:14px;font-size:.82rem;color:var(--muted)}
+.legend-item{display:flex;align-items:center;gap:6px}
+.leg-dot{width:10px;height:10px;border-radius:2px;flex-shrink:0}
+
+/* ════════════════════════════════════════════════════════════
+   TOURNAMENT REGISTRATION SYSTEM — NEW STYLES
+   ════════════════════════════════════════════════════════════ */
+
+/* Section divider label */
+.sec-label{font-family:'Barlow Condensed',sans-serif;font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--blue);margin-bottom:8px}
+.sec-title{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:clamp(1.8rem,4vw,2.4rem);text-transform:uppercase;margin-bottom:6px}
+.sec-sub{color:var(--muted);font-size:.95rem;margin-bottom:32px}
+
+/* Registration section wrapper */
+.reg-section{
+  margin-top: 56px;
+  padding-top: 48px;
+  border-top: 2px solid var(--border);
+}
+
+/* Two-column layout: form left, participants right */
+.reg-layout{
+  display: grid;
+  grid-template-columns: 420px 1fr;
+  gap: 32px;
+  align-items: start;
+}
+
+/* ── COUNTER BANNER ── */
+/* Shows "X / 10 Players Registered" prominently */
+.reg-counter{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--rl);
+  padding: 18px 24px;
+  margin-bottom: 32px;
+}
+.reg-counter-left{display:flex;align-items:center;gap:14px}
+.counter-icon{
+  width: 44px; height: 44px;
+  background: rgba(26,63,168,.08);
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.3rem;
+}
+.counter-text p{
+  font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--muted);font-family:'Barlow Condensed',sans-serif;font-weight:700;
+}
+/* The X / 10 number */
+.counter-num{
+  font-family:'Barlow Condensed',sans-serif;
+  font-weight:900;
+  font-size:1.7rem;
+  color:var(--blue);
+  line-height:1;
+}
+/* Turns red when full */
+.counter-num.full{ color: var(--red); }
+
+/* Progress bar showing slots used */
+.counter-bar-wrap{
+  flex:1; max-width:220px;
+  height:8px; background:var(--bg);
+  border-radius:4px; overflow:hidden;
+}
+.counter-bar{
+  height:100%; width:0%;
+  background:var(--blue);
+  border-radius:4px;
+  transition:width .5s cubic-bezier(.4,0,.2,1), background .3s;
+}
+.counter-bar.full{ background:var(--red); }
+
+/* ── REGISTRATION FORM CARD ── */
+.form-card{
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--rl);
+  overflow: hidden;
+}
+.form-card-head{
+  background:#111110;
+  padding:20px 24px;
+}
+.form-card-head h3{
+  font-family:'Barlow Condensed',sans-serif;
+  font-weight:800; font-size:1.25rem;
+  text-transform:uppercase; color:#fff;
+  margin-bottom:3px;
+}
+.form-card-head p{color:rgba(255,255,255,.5);font-size:.84rem}
+
+.form-card-body{ padding:24px; }
+
+/* Form inputs */
+.form-group{ margin-bottom:18px }
+.form-group label{
+  display:block;
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:.76rem; font-weight:700;
+  letter-spacing:.1em; text-transform:uppercase;
+  color:var(--muted); margin-bottom:7px;
+}
+.form-group input{
+  width:100%; padding:11px 14px;
+  border:1.5px solid var(--border);
+  border-radius:var(--r);
+  font-family:'DM Sans',sans-serif;
+  font-size:.95rem; color:var(--text);
+  background:var(--bg); outline:none;
+  transition:border-color var(--ease), box-shadow var(--ease);
+}
+.form-group input:focus{
+  border-color:var(--blue);
+  box-shadow:0 0 0 3px rgba(26,63,168,.1);
+}
+.form-group input::placeholder{color:#bbb}
+/* Disabled state when tournament is full */
+.form-group input:disabled{
+  background:#f0efec; color:var(--muted);
+  cursor:not-allowed; opacity:.7;
+}
+
+/* Submit button */
+.btn-register{
+  width:100%; padding:13px 24px;
+  background:var(--blue); color:#fff;
+  border:none; border-radius:var(--r);
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:1rem; font-weight:700;
+  letter-spacing:.08em; text-transform:uppercase;
+  cursor:pointer; display:flex;
+  align-items:center; justify-content:center;
+  gap:8px; transition:var(--ease);
+}
+.btn-register:hover:not(:disabled){
+  background:#1533c0;
+  transform:translateY(-2px);
+  box-shadow:0 6px 20px rgba(26,63,168,.35);
+}
+.btn-register:active:not(:disabled){ transform:translateY(0) }
+.btn-register:disabled{
+  background:#aaa; cursor:not-allowed;
+  transform:none; box-shadow:none;
+}
+
+/* "Tournament Full" message shown when disabled */
+.full-msg{
+  display:none; /* toggled by JS */
+  margin-top:14px; padding:12px 16px;
+  background:rgba(220,38,38,.07);
+  border:1px solid rgba(220,38,38,.18);
+  border-radius:var(--r);
+  text-align:center;
+  font-family:'Barlow Condensed',sans-serif;
+  font-weight:700; font-size:.95rem;
+  letter-spacing:.04em; text-transform:uppercase;
+  color:var(--red);
+}
+
+/* Inline success / error feedback */
+.form-msg{
+  display:none;
+  margin-top:14px; padding:10px 14px;
+  border-radius:var(--r);
+  font-size:.88rem; font-weight:500;
+  text-align:center;
+}
+.form-msg.success{background:rgba(22,163,74,.1);color:#15803d;border:1px solid rgba(22,163,74,.2)}
+.form-msg.error  {background:rgba(220,38,38,.08);color:#b91c1c;border:1px solid rgba(220,38,38,.15)}
+
+/* ── PARTICIPANTS LIST CARD ── */
+.participants-card{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:var(--rl);
+  overflow:hidden;
+}
+.participants-card-head{
+  background:#111110; padding:20px 24px;
+  display:flex; align-items:center; justify-content:space-between;
+}
+.participants-card-head h3{
+  font-family:'Barlow Condensed',sans-serif;
+  font-weight:800; font-size:1.25rem;
+  text-transform:uppercase; color:#fff;
+}
+/* Animated "Live" dot */
+.live-dot{
+  display:flex; align-items:center; gap:6px;
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:.72rem; font-weight:700;
+  letter-spacing:.1em; text-transform:uppercase;
+  color:var(--gold); border:1px solid rgba(212,160,23,.35);
+  padding:4px 12px; border-radius:20px;
+}
+.live-dot::before{
+  content:''; width:6px; height:6px;
+  background:var(--gold); border-radius:50%;
+  animation:blink 2s infinite;
+}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+
+/* Participants table */
+.p-table{width:100%;border-collapse:collapse}
+.p-table thead tr{background:var(--bg);border-bottom:2px solid var(--border)}
+.p-table thead th{
+  padding:11px 18px;
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:.74rem; font-weight:700;
+  letter-spacing:.1em; text-transform:uppercase;
+  color:var(--muted); text-align:left;
+}
+.p-table thead th.center{text-align:center}
+.p-table thead th.right {text-align:right}
+.p-table tbody tr{border-bottom:1px solid var(--border);transition:background var(--ease)}
+.p-table tbody tr:last-child{border-bottom:none}
+.p-table tbody tr:hover{background:#faf9f7}
+.p-table tbody td{padding:13px 18px;font-size:.93rem;vertical-align:middle}
+.p-table tbody td.center{text-align:center}
+.p-table tbody td.right {text-align:right}
+
+/* Rank number bubble */
+.p-rank{
+  display:inline-flex; align-items:center; justify-content:center;
+  width:30px; height:30px; border-radius:50%;
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:.85rem; font-weight:900;
+  background:var(--bg); border:1.5px solid var(--border);
+  color:var(--muted);
+}
+
+/* Player name */
+.p-name{ font-weight:500; color:var(--text) }
+
+/* Remove button */
+.btn-remove{
+  padding:5px 14px;
+  background:transparent; color:#b91c1c;
+  border:1.5px solid rgba(220,38,38,.3);
+  border-radius:6px;
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:.76rem; font-weight:700;
+  letter-spacing:.06em; text-transform:uppercase;
+  cursor:pointer; transition:var(--ease);
+  white-space:nowrap;
+}
+.btn-remove:hover{
+  background:rgba(220,38,38,.07);
+  border-color:rgba(220,38,38,.55);
+  color:var(--red);
+}
+
+/* Empty state shown when no players registered */
+.p-empty{
+  padding:52px 24px; text-align:center;
+}
+.p-empty .empty-icon{ font-size:2.8rem; margin-bottom:14px }
+.p-empty h4{
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:1.15rem; font-weight:700;
+  text-transform:uppercase; margin-bottom:6px;
+}
+.p-empty p{ color:var(--muted); font-size:.88rem }
+
+/* Row enter animation when a player is added */
+@keyframes rowIn{
+  from{opacity:0;transform:translateY(-8px)}
+  to  {opacity:1;transform:translateY(0)}
+}
+.row-new{ animation:rowIn .3s ease both }
+
+/* ── FOOTER ── */
+.site-footer{background:#111110;color:rgba(255,255,255,.45);text-align:center;padding:28px 24px;font-size:.85rem}
+.site-footer strong{color:#fff}
+.site-footer a{color:var(--gold)}
+
+/* ── RESPONSIVE ── */
+@media(max-width:900px){
+  .reg-layout{ grid-template-columns:1fr }
+}
+@media(max-width:700px){
+  .burger{display:flex}
+  .nav-links{display:none;position:fixed;top:var(--nav);left:0;right:0;background:var(--surface);border-bottom:1px solid var(--border);flex-direction:column;padding:14px 20px 20px}
+  .nav-links.open{display:flex}
+  .nav-links a{padding:11px 14px;font-size:1rem}
+  .reg-counter{ flex-direction:column; align-items:flex-start; gap:12px }
+  .counter-bar-wrap{ max-width:100%; width:100% }
+  /* Hide Game ID and Team columns on very small screens */
+  .p-table thead th:nth-child(3),
+  .p-table tbody td:nth-child(3),
+  .p-table thead th:nth-child(4),
+  .p-table tbody td:nth-child(4){ display:none }
+}
+
+/* ── CHATBOT ── */
+#chat-bubble{position:fixed;bottom:28px;right:28px;z-index:10000;display:flex;flex-direction:column;align-items:flex-end;gap:12px}
+#chat-toggle{width:56px;height:56px;border-radius:50%;background:var(--blue);color:#fff;border:none;cursor:pointer;box-shadow:0 4px 20px rgba(26,63,168,.45);display:flex;align-items:center;justify-content:center;transition:transform .2s,box-shadow .2s}
+#chat-toggle:hover{transform:scale(1.08);}
+#chat-toggle svg{width:24px;height:24px;fill:#fff}
+#chat-window{width:340px;background:#fff;border-radius:16px;box-shadow:0 8px 40px rgba(0,0,0,.18);border:1px solid var(--border);display:none;flex-direction:column;overflow:hidden;max-height:480px}
+#chat-window.open{display:flex}
+#chat-head{background:#111110;padding:14px 16px;display:flex;align-items:center;gap:10px}
+.chat-avatar{width:36px;height:36px;border-radius:50%;background:var(--blue);display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0}
+.chat-info strong{display:block;color:#fff;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:.92rem;text-transform:uppercase;letter-spacing:.05em}
+.chat-info small{color:rgba(255,255,255,.45);font-size:.75rem}
+.chat-close{margin-left:auto;background:none;border:none;color:rgba(255,255,255,.5);cursor:pointer;font-size:1.2rem;padding:2px 6px}
+.chat-close:hover{color:#fff}
+#chat-msgs{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px;background:#f9f8f6}
+.cmsg{max-width:82%;padding:10px 13px;border-radius:12px;font-size:.88rem;line-height:1.5}
+.cmsg.bot{align-self:flex-start;background:#fff;border:1px solid #e2e0d9;border-radius:4px 12px 12px 12px;color:#111}
+.cmsg.usr{align-self:flex-end;background:var(--blue);color:#fff;border-radius:12px 12px 4px 12px}
+.cmsg.bot .csender{font-size:.7rem;color:#6b6960;margin-bottom:3px;font-weight:600;text-transform:uppercase;letter-spacing:.06em}
+.cquick-btns{display:flex;flex-wrap:wrap;gap:6px;padding:0 16px 12px}
+.cquick-btn{padding:5px 11px;border:1.5px solid var(--blue);border-radius:20px;font-size:.78rem;color:var(--blue);background:none;cursor:pointer;font-family:'DM Sans',sans-serif;transition:.2s}
+.cquick-btn:hover{background:var(--blue);color:#fff}
+#chat-irow{display:flex;padding:10px 12px;gap:8px;border-top:1px solid #e2e0d9;background:#fff}
+#chat-inp{flex:1;padding:9px 13px;border:1.5px solid #e2e0d9;border-radius:20px;font-family:'DM Sans',sans-serif;font-size:.88rem;outline:none;transition:border-color .2s}
+#chat-inp:focus{border-color:var(--blue)}
+#chat-sendbtn{width:36px;height:36px;border-radius:50%;background:var(--blue);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+#chat-sendbtn svg{width:15px;height:15px;fill:#fff}
+
+
+/* ── Dark mode: schedule/leaderboard form inputs ── */
+[data-theme="dark"] .form-group input,
+[data-theme="dark"] .form-group select,
+[data-theme="dark"] .form-group textarea {
+  background: var(--input-bg) !important;
+  border-color: var(--input-border) !important;
+  color: var(--input-text) !important;
+}
+[data-theme="dark"] .submit-card-head {
+  background: #010409;
+}
+[data-theme="dark"] .submit-card-body {
+  background: var(--surface);
+}
+[data-theme="dark"] .lb-row-gold,
+[data-theme="dark"] .lb-row-silver,
+[data-theme="dark"] .lb-row-bronze {
+  opacity: 0.9;
+}
+[data-theme="dark"] .legend {
+  color: var(--muted);
+}
+
+</style>
+<link rel="stylesheet" href="theme.css"/>
+</head>
+<body>
+
+<!-- ════════ NAVIGATION (unchanged) ════════ -->
+<header class="site-header">
+  <div class="nav-inner">
+    <a href="index.html" class="logo">
+      <div class="logo-icon"><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.6L22 9.6l-5 4.8 1.2 6.8L12 18l-6.2 3.2L7 14.4 2 9.6l7.1-1L12 2z"/></svg></div>
+      <span class="logo-name">CL <span>2026</span></span>
+    </a>
+    <button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+    <ul class="nav-links" id="nav">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="schedule.html" class="active">Schedule</a></li>
+      <li><a href="players.html">Players</a></li>
+      <li><a href="leaderboard.html">Leaderboard</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="signup.html">Sign Up</a></li>
+    </ul>
+  </div>
+</header>
+
+<main class="page">
+
+  <!-- ════════ PAGE HERO ════════ -->
+  <div class="page-hero">
+    <div class="inner">
+      <p class="label">2025 – 2026 Season</p>
+      <h1>Schedule & Registration</h1>
+      <p>All fixtures and results · Register below to join the tournament.</p>
+    </div>
+  </div>
+
+  <div class="section">
+
+    <!-- ════════ PHASE TABS ════════ -->
+    <div class="tabs">
+      <button class="tab active" onclick="showPhase('league',this)">League Phase</button>
+      <button class="tab" onclick="showPhase('r16',this)">Round of 16</button>
+      <button class="tab" onclick="showPhase('qf',this)">Quarter-Finals</button>
+      <button class="tab" onclick="showPhase('sf',this)">Semi-Finals</button>
+      <button class="tab" onclick="showPhase('final',this)">Final</button>
+    </div>
+
+    <!-- ── League Phase ── -->
+    <div class="phase active" id="phase-league">
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>#</th><th>Date</th><th>Time (CET)</th><th>Home</th><th>Score</th><th>Away</th><th>Venue</th><th>Status</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td>17 Sep 2025</td><td>21:00</td><td class="teams">Manchester City</td><td class="score">2 – 1</td><td class="teams">Inter Milan</td><td class="stadium">Etihad Stadium</td><td><span class="badge played">Played</span></td></tr>
+            <tr><td>2</td><td>17 Sep 2025</td><td>21:00</td><td class="teams">Real Madrid</td><td class="score">3 – 0</td><td class="teams">Galatasaray</td><td class="stadium">Santiago Bernabéu</td><td><span class="badge played">Played</span></td></tr>
+            <tr><td>3</td><td>18 Sep 2025</td><td>18:45</td><td class="teams">Bayern München</td><td class="score">1 – 1</td><td class="teams">Paris Saint-Germain</td><td class="stadium">Allianz Arena</td><td><span class="badge played">Played</span></td></tr>
+            <tr><td>4</td><td>1 Oct 2025</td><td>21:00</td><td class="teams">Liverpool FC</td><td class="score">2 – 2</td><td class="teams">Napoli</td><td class="stadium">Anfield</td><td><span class="badge played">Played</span></td></tr>
+            <tr><td>5</td><td>22 Oct 2025</td><td>21:00</td><td class="teams">Atlético Madrid</td><td class="score">1 – 0</td><td class="teams">Borussia Dortmund</td><td class="stadium">Wanda Metropolitano</td><td><span class="badge played">Played</span></td></tr>
+            <tr><td>6</td><td>5 Nov 2025</td><td>21:00</td><td class="teams">Ajax</td><td class="score">0 – 3</td><td class="teams">Barcelona</td><td class="stadium">Johan Cruyff Arena</td><td><span class="badge played">Played</span></td></tr>
+            <tr><td>7</td><td>26 Nov 2025</td><td>21:00</td><td class="teams">Chelsea FC</td><td class="score tbd">vs</td><td class="teams">Juventus</td><td class="stadium">Stamford Bridge</td><td><span class="badge upcoming">Upcoming</span></td></tr>
+            <tr><td>8</td><td>10 Dec 2025</td><td>18:45</td><td class="teams">Real Sevilla</td><td class="score tbd">vs</td><td class="teams">Feyenoord</td><td class="stadium">Ramón Sánchez-Pizjuán</td><td><span class="badge upcoming">Upcoming</span></td></tr>
+            <tr><td>9</td><td>10 Dec 2025</td><td>21:00</td><td class="teams">Porto</td><td class="score tbd">vs</td><td class="teams">Benfica</td><td class="stadium">Estádio do Dragão</td><td><span class="badge upcoming">Upcoming</span></td></tr>
+            <tr><td>10</td><td>11 Dec 2025</td><td>21:00</td><td class="teams">AC Milan</td><td class="score tbd">vs</td><td class="teams">Celtic</td><td class="stadium">San Siro</td><td><span class="badge upcoming">Upcoming</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ── Round of 16 ── -->
+    <div class="phase" id="phase-r16">
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>#</th><th>Date</th><th>Time (CET)</th><th>Home</th><th>Score</th><th>Away</th><th>Venue</th><th>Status</th></tr></thead>
+          <tbody>
+            <tr><td>R16-1</td><td>18 Feb 2026</td><td>21:00</td><td class="teams">Bayern München</td><td class="score tbd">vs</td><td class="teams">Liverpool FC</td><td class="stadium">Allianz Arena</td><td><span class="badge upcoming">Upcoming</span></td></tr>
+            <tr><td>R16-2</td><td>18 Feb 2026</td><td>18:45</td><td class="teams">Real Madrid</td><td class="score tbd">vs</td><td class="teams">Napoli</td><td class="stadium">Santiago Bernabéu</td><td><span class="badge upcoming">Upcoming</span></td></tr>
+            <tr><td>R16-3</td><td>19 Feb 2026</td><td>21:00</td><td class="teams">Atlético Madrid</td><td class="score tbd">vs</td><td class="teams">Manchester City</td><td class="stadium">Wanda Metropolitano</td><td><span class="badge upcoming">Upcoming</span></td></tr>
+            <tr><td>R16-4</td><td>19 Feb 2026</td><td>18:45</td><td class="teams">Barcelona</td><td class="score tbd">vs</td><td class="teams">Paris Saint-Germain</td><td class="stadium">Estadi Olímpic</td><td><span class="badge upcoming">Upcoming</span></td></tr>
+            <tr><td>R16-5</td><td>4 Mar 2026</td><td>21:00</td><td class="teams">Inter Milan</td><td class="score tbd">vs</td><td class="teams">Chelsea FC</td><td class="stadium">San Siro</td><td><span class="badge upcoming">Upcoming</span></td></tr>
+            <tr><td>R16-6</td><td>4 Mar 2026</td><td>18:45</td><td class="teams">Borussia Dortmund</td><td class="score tbd">vs</td><td class="teams">Juventus</td><td class="stadium">Signal Iduna Park</td><td><span class="badge upcoming">Upcoming</span></td></tr>
+            <tr><td>R16-7</td><td>11 Mar 2026</td><td>21:00</td><td class="teams">AC Milan</td><td class="score tbd">vs</td><td class="teams">Ajax</td><td class="stadium">San Siro</td><td><span class="badge upcoming">Upcoming</span></td></tr>
+            <tr><td>R16-8</td><td>11 Mar 2026</td><td>18:45</td><td class="teams">Porto</td><td class="score tbd">vs</td><td class="teams">Real Sevilla</td><td class="stadium">Estádio do Dragão</td><td><span class="badge upcoming">Upcoming</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ── Quarter-Finals ── -->
+    <div class="phase" id="phase-qf">
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>#</th><th>Date</th><th>Time (CET)</th><th>Home</th><th>Score</th><th>Away</th><th>Venue</th><th>Status</th></tr></thead>
+          <tbody>
+            <tr><td>QF-1</td><td>7 Apr 2026</td><td>21:00</td><td class="teams">TBC</td><td class="score tbd">vs</td><td class="teams">TBC</td><td class="stadium">TBC</td><td><span class="badge upcoming">Upcoming</span></td></tr>
+            <tr><td>QF-2</td><td>8 Apr 2026</td><td>21:00</td><td class="teams">TBC</td><td class="score tbd">vs</td><td class="teams">TBC</td><td class="stadium">TBC</td><td><span class="badge upcoming">Upcoming</span></td></tr>
+            <tr><td>QF-3</td><td>14 Apr 2026</td><td>21:00</td><td class="teams">TBC</td><td class="score tbd">vs</td><td class="teams">TBC</td><td class="stadium">TBC</td><td><span class="badge upcoming">Upcoming</span></td></tr>
+            <tr><td>QF-4</td><td>15 Apr 2026</td><td>21:00</td><td class="teams">TBC</td><td class="score tbd">vs</td><td class="teams">TBC</td><td class="stadium">TBC</td><td><span class="badge upcoming">Upcoming</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ── Semi-Finals ── -->
+    <div class="phase" id="phase-sf">
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>#</th><th>Date</th><th>Time (CET)</th><th>Home</th><th>Score</th><th>Away</th><th>Venue</th><th>Status</th></tr></thead>
+          <tbody>
+            <tr><td>SF-1</td><td>28 Apr 2026</td><td>21:00</td><td class="teams">TBC</td><td class="score tbd">vs</td><td class="teams">TBC</td><td class="stadium">TBC</td><td><span class="badge upcoming">Upcoming</span></td></tr>
+            <tr><td>SF-2</td><td>29 Apr 2026</td><td>21:00</td><td class="teams">TBC</td><td class="score tbd">vs</td><td class="teams">TBC</td><td class="stadium">TBC</td><td><span class="badge upcoming">Upcoming</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ── Final ── -->
+    <div class="phase" id="phase-final">
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>#</th><th>Date</th><th>Time (CET)</th><th>Home</th><th>Score</th><th>Away</th><th>Venue</th><th>Status</th></tr></thead>
+          <tbody>
+            <tr class="final-row">
+              <td>🏆</td><td><strong>30 May 2026</strong></td><td><strong>21:00</strong></td>
+              <td class="teams"><strong>TBC</strong></td><td class="score tbd">vs</td><td class="teams"><strong>TBC</strong></td>
+              <td class="stadium">Allianz Arena, Munich</td>
+              <td><span class="badge final">Grand Final</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Legend -->
+    <div class="legend">
+      <div class="legend-item"><div class="leg-dot" style="background:var(--final-bg);border:1px solid #e8c84a"></div>Final match</div>
+      <div class="legend-item"><div class="leg-dot" style="background:rgba(0,150,80,.1);border:1px solid rgba(0,150,80,.2)"></div>Played</div>
+      <div class="legend-item"><div class="leg-dot" style="background:rgba(26,63,168,.09);border:1px solid rgba(26,63,168,.2)"></div>Upcoming</div>
+    </div>
+
+
+    <!-- ════════════════════════════════════════════════════════
+         TOURNAMENT REGISTRATION SYSTEM
+         ════════════════════════════════════════════════════════ -->
+    <div class="reg-section" id="registration">
+
+      <p class="sec-label">Open Registration</p>
+      <h2 class="sec-title">Join the Tournament</h2>
+      <p class="sec-sub">Register your spot before all 10 seats are taken. Data persists across page reloads.</p>
+
+      <!-- ── COUNTER BANNER: Total Registered Players X / 10 ── -->
+      <div class="reg-counter">
+        <div class="reg-counter-left">
+          <div class="counter-icon">⚽</div>
+          <div class="counter-text">
+            <p>Total Registered Players</p>
+            <!-- Updated by JS every time a player is added/removed -->
+            <div class="counter-num" id="counterNum">0 / 10</div>
+          </div>
+        </div>
+        <!-- Visual progress bar -->
+        <div class="counter-bar-wrap">
+          <div class="counter-bar" id="counterBar"></div>
+        </div>
+      </div>
+
+      <!-- ── TWO-COLUMN GRID: Form | Participants List ── -->
+      <div class="reg-layout">
+
+        <!-- ── REGISTRATION FORM ── -->
+        <div class="form-card">
+          <div class="form-card-head">
+            <h3>Register Now</h3>
+            <p>Enter your name and claim your slot</p>
+          </div>
+          <div class="form-card-body">
+
+            <!-- Player Name field -->
+            <div class="form-group">
+              <label for="regName">Player Name <span style="color:var(--red)">*</span></label>
+              <input
+                type="text"
+                id="regName"
+                placeholder="e.g. Kylian Mbappé"
+                maxlength="50"
+                autocomplete="off"
+              />
+            </div>
+
+            <!-- Game ID field -->
+            <div class="form-group">
+              <label for="regGameId">Game ID <span style="color:var(--red)">*</span></label>
+              <input
+                type="text"
+                id="regGameId"
+                placeholder="e.g. ali123"
+                maxlength="30"
+                autocomplete="off"
+              />
+            </div>
+
+            <!-- Team field -->
+            <div class="form-group">
+              <label for="regTeam">Team <span style="color:var(--red)">*</span></label>
+              <input
+                type="text"
+                id="regTeam"
+                placeholder="e.g. Team Alpha"
+                maxlength="40"
+                autocomplete="off"
+              />
+            </div>
+
+            <!-- Submit button — disabled when tournament is full -->
+            <button class="btn-register" id="regBtn">
+              <!-- Arrow-right icon -->
+              <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+              Register for Tournament
+            </button>
+
+            <!-- "Tournament Full" notice — hidden by default, shown by JS -->
+            <div class="full-msg" id="fullMsg">🏟️ Tournament is Full — All 10 slots taken</div>
+
+            <!-- Inline success / error feedback -->
+            <div class="form-msg" id="formMsg"></div>
+
+          </div>
+        </div><!-- /form-card -->
+
+        <!-- ── PARTICIPANTS LIST ── -->
+        <div class="participants-card">
+          <div class="participants-card-head">
+            <h3>Participants</h3>
+            <div class="live-dot">Live</div>
+          </div>
+
+          <!-- Table is shown when players exist; empty state shown otherwise -->
+          <table class="p-table" id="pTable">
+            <thead>
+              <tr>
+                <th class="center">#</th>
+                <th>Player</th>
+                <th>Game ID</th>
+                <th>Team</th>
+                <th class="right">Action</th>
+              </tr>
+            </thead>
+            <!-- Rows injected by renderParticipants() -->
+            <tbody id="pBody"></tbody>
+          </table>
+
+          <!-- Empty state — visible when no players registered -->
+          <div class="p-empty" id="pEmpty">
+            <div class="empty-icon">🏟️</div>
+            <h4>No Participants Yet</h4>
+            <p>Be the first to register for the tournament!</p>
+          </div>
+
+        </div><!-- /participants-card -->
+      </div><!-- /reg-layout -->
+    </div><!-- /reg-section -->
+
+  </div><!-- /section -->
+</main>
+
+<footer class="site-footer">
+  <p>© 2026 <strong>Champions League 2026</strong>. All rights reserved. &nbsp;·&nbsp; <a href="contact.html">Contact Us</a></p>
+</footer>
+
+
+<!-- ════════════════════════════════════════════════════════════
+     JAVASCRIPT — Tournament Registration System
+     All logic is vanilla JS, no external libraries required.
+     ════════════════════════════════════════════════════════════ -->
+<script>
+/* ──────────────────────────────────────────────────────────────
+   CONSTANTS
+   MAX_PLAYERS: hard cap on tournament size (requirement: 10)
+   STORAGE_KEY: key used to read/write from localStorage
+────────────────────────────────────────────────────────────── */
+const MAX_PLAYERS  = 10;
+const STORAGE_KEY  = 'cl2026_participants';
+
+/* ──────────────────────────────────────────────────────────────
+   DATA LAYER — localStorage helpers
+   All player data is stored as a JSON string in localStorage.
+   Structure: Array of objects → [ { name, email, id }, … ]
+────────────────────────────────────────────────────────────── */
+
+/** Load players from localStorage. Returns an array. */
+function loadPlayers() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    // JSON.parse converts the saved string back into a JS array
+    return raw ? JSON.parse(raw) : [];
+  } catch (e) {
+    // If data is corrupt, start fresh
+    return [];
+  }
+}
+
+/** Save the current players array to localStorage as a JSON string. */
+function savePlayers(players) {
+  // JSON.stringify converts the JS array into a storable string
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(players));
+}
+
+/* ──────────────────────────────────────────────────────────────
+   DOM REFERENCES — cached once for performance
+────────────────────────────────────────────────────────────── */
+const regNameEl   = document.getElementById('regName');
+const regGameIdEl = document.getElementById('regGameId');
+const regTeamEl   = document.getElementById('regTeam');
+const regBtn      = document.getElementById('regBtn');
+const fullMsgEl  = document.getElementById('fullMsg');
+const formMsgEl  = document.getElementById('formMsg');
+const counterNum = document.getElementById('counterNum');
+const counterBar = document.getElementById('counterBar');
+const pTable     = document.getElementById('pTable');
+const pBody      = document.getElementById('pBody');
+const pEmpty     = document.getElementById('pEmpty');
+
+/* ──────────────────────────────────────────────────────────────
+   RENDER — builds the participants table from the players array
+   Called after every add / remove action.
+────────────────────────────────────────────────────────────── */
+function renderParticipants(animateLatest = false) {
+  const players = loadPlayers();         // get current array from storage
+  const count   = players.length;
+  const isFull  = count >= MAX_PLAYERS;
+
+  /* ── Update the counter banner ── */
+  counterNum.textContent = `${count} / ${MAX_PLAYERS}`;
+  counterNum.classList.toggle('full', isFull);  // red text when full
+
+  // Progress bar width as a percentage
+  const pct = Math.round((count / MAX_PLAYERS) * 100);
+  counterBar.style.width = pct + '%';
+  counterBar.classList.toggle('full', isFull);  // red bar when full
+
+  /* ── Toggle form disabled state ── */
+  regBtn.disabled        = isFull;
+  regNameEl.disabled     = isFull;
+  regGameIdEl.disabled   = isFull;
+  regTeamEl.disabled     = isFull;
+  fullMsgEl.style.display = isFull ? 'block' : 'none';
+
+  /* ── Show empty state or table ── */
+  if (count === 0) {
+    pTable.style.display = 'none';
+    pEmpty.style.display = 'block';
+    return;
+  }
+
+  pTable.style.display = 'table';
+  pEmpty.style.display = 'none';
+
+  /* ── Build table rows using DOM manipulation ── */
+  // innerHTML is set in one go for performance; each row is generated
+  // from the players array using .map() and joined into a string.
+  pBody.innerHTML = players.map((player, index) => {
+    const rank  = index + 1;
+    const isNew = animateLatest && index === count - 1;
+
+    return `
+      <tr class="${isNew ? 'row-new' : ''}">
+        <td class="center"><div class="p-rank">${rank}</div></td>
+        <td><span class="p-name">${escapeHtml(player.name)}</span></td>
+        <td><span style="font-family:'Barlow Condensed',sans-serif;font-weight:700;color:var(--blue);font-size:1rem;letter-spacing:.04em">${escapeHtml(player.gameId)}</span></td>
+        <td><span class="badge upcoming" style="font-size:.72rem">${escapeHtml(player.team)}</span></td>
+        <td class="right">
+          <button class="btn-remove" onclick="removePlayer('${player.id}')">
+            ✕ Remove
+          </button>
+        </td>
+      </tr>
+    `;
+  }).join('');
+}
+
+/* ──────────────────────────────────────────────────────────────
+   ADD PLAYER — triggered by the Register button
+────────────────────────────────────────────────────────────── */
+function addPlayer() {
+  const name   = regNameEl.value.trim();
+  const gameId = regGameIdEl.value.trim();
+  const team   = regTeamEl.value.trim();
+
+  /* ── Validation ── */
+  if (!name) {
+    showMsg('error', 'Please enter your player name.');
+    regNameEl.focus(); return;
+  }
+  if (name.length < 2) {
+    showMsg('error', 'Name must be at least 2 characters.');
+    regNameEl.focus(); return;
+  }
+  if (!gameId) {
+    showMsg('error', 'Please enter your Game ID.');
+    regGameIdEl.focus(); return;
+  }
+  if (gameId.length < 3) {
+    showMsg('error', 'Game ID must be at least 3 characters.');
+    regGameIdEl.focus(); return;
+  }
+  if (!team) {
+    showMsg('error', 'Please enter your team name.');
+    regTeamEl.focus(); return;
+  }
+
+  /* ── Load current array, check limit ── */
+  const players = loadPlayers();
+  if (players.length >= MAX_PLAYERS) {
+    showMsg('error', 'Tournament is already full!'); return;
+  }
+
+  /* ── Prevent duplicate names (case-insensitive) ── */
+  if (players.some(p => p.name.toLowerCase() === name.toLowerCase())) {
+    showMsg('error', `"${name}" is already registered.`);
+    regNameEl.focus(); return;
+  }
+
+  /* ── Prevent duplicate Game IDs (case-insensitive) ── */
+  if (players.some(p => p.gameId.toLowerCase() === gameId.toLowerCase())) {
+    showMsg('error', `Game ID "${gameId}" is already taken.`);
+    regGameIdEl.focus(); return;
+  }
+
+  /* ── Build the player object: { name, gameId, team, id } ── */
+  const newPlayer = {
+    name:   name,
+    gameId: gameId,
+    team:   team,
+    id:     'p_' + Date.now()
+  };
+  players.push(newPlayer);
+
+  /* ── Persist to localStorage using JSON.stringify ── */
+  savePlayers(players);
+
+  /* ── Clear inputs and re-render ── */
+  regNameEl.value   = '';
+  regGameIdEl.value = '';
+  regTeamEl.value   = '';
+  regNameEl.focus();
+
+  renderParticipants(true);
+  showMsg('success', `✓ ${name} (${team}) has been registered!`);
+}
+
+/* ──────────────────────────────────────────────────────────────
+   REMOVE PLAYER — triggered by each row's Remove button
+   @param {string} id - the unique player id to remove
+────────────────────────────────────────────────────────────── */
+function removePlayer(id) {
+  /* ── Filter out the player with the matching id ── */
+  let players = loadPlayers();
+  const before = players.length;
+  players = players.filter(p => p.id !== id);  // remove from array
+
+  if (players.length === before) return; // nothing changed
+
+  /* ── Save the updated array back to localStorage ── */
+  savePlayers(players);
+
+  /* ── Re-render to update DOM and counter ── */
+  renderParticipants(false);
+  showMsg('success', 'Player removed from the tournament.');
+}
+
+/* ──────────────────────────────────────────────────────────────
+   SHOW FEEDBACK MESSAGE
+   type: 'success' | 'error'
+────────────────────────────────────────────────────────────── */
+function showMsg(type, text) {
+  formMsgEl.className   = `form-msg ${type}`;
+  formMsgEl.textContent = text;
+  formMsgEl.style.display = 'block';
+  // Auto-hide after 3 seconds
+  setTimeout(() => { formMsgEl.style.display = 'none'; }, 3000);
+}
+
+/* ──────────────────────────────────────────────────────────────
+   SECURITY — escape special HTML characters to prevent XSS
+   (important when inserting user-typed text into innerHTML)
+────────────────────────────────────────────────────────────── */
+function escapeHtml(str) {
+  return String(str).replace(/[&<>"']/g, c =>
+    ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c])
+  );
+}
+
+/* ──────────────────────────────────────────────────────────────
+   EVENT LISTENERS
+────────────────────────────────────────────────────────────── */
+
+// Register button click
+regBtn.addEventListener('click', addPlayer);
+
+// Allow pressing Enter in any input field to submit
+regNameEl.addEventListener('keydown',   e => { if (e.key === 'Enter') addPlayer(); });
+regGameIdEl.addEventListener('keydown', e => { if (e.key === 'Enter') addPlayer(); });
+regTeamEl.addEventListener('keydown',   e => { if (e.key === 'Enter') addPlayer(); });
+
+/* ──────────────────────────────────────────────────────────────
+   PHASE TABS (existing schedule tab logic)
+────────────────────────────────────────────────────────────── */
+function showPhase(id, btn) {
+  document.querySelectorAll('.phase').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('phase-' + id).classList.add('active');
+  btn.classList.add('active');
+}
+
+/* Mobile burger menu */
+document.getElementById('burger').addEventListener('click', () =>
+  document.getElementById('nav').classList.toggle('open')
+);
+
+/* ──────────────────────────────────────────────────────────────
+   INITIALISE — runs on every page load
+   Reads localStorage and rebuilds the participants table
+   so registered players persist across reloads.
+────────────────────────────────────────────────────────────── */
+renderParticipants(false);
+
+/* ── Auth-aware nav ── */
+(function(){
+  const u = JSON.parse(localStorage.getItem('cl2026_user')||'null');
+  if(!u) return;
+  const links = document.querySelectorAll('.nav-links a[href="signup.html"], .nav-links a[href="login.html"]');
+  links.forEach(a => { a.parentElement.innerHTML = `<a href="${u.role==='admin'?'admin.html':'profile.html'}">👤 ${u.name.split(' ')[0]}</a>`; });
+})();
+
+/* ── Payment simulation in registration form ── */
+(function(){
+  const form = document.querySelector('.form-card');
+  if(!form) return;
+  const payHtml = `
+    <div class="form-group" id="payGroup" style="margin-top:4px">
+      <label>Payment Method</label>
+      <select id="payMethod" style="width:100%;padding:10px 12px;border:1.5px solid var(--border);border-radius:8px;font-family:'DM Sans',sans-serif;font-size:.92rem;background:var(--surface);color:var(--text);outline:none">
+        <option value="">Select method (optional)</option>
+        <option value="JazzCash">📱 JazzCash</option>
+        <option value="EasyPaisa">💚 EasyPaisa</option>
+        <option value="Stripe">💳 Stripe</option>
+        <option value="PayPal">🅿️ PayPal</option>
+        <option value="USDT">🔷 USDT</option>
+        <option value="Bitcoin">₿ Bitcoin</option>
+        <option value="Ethereum">⟠ Ethereum</option>
+      </select>
+    </div>
+    <div class="form-group" id="txGroup" style="display:none">
+      <label>Transaction ID</label>
+      <input type="text" id="txIdInput" placeholder="e.g. TXN123456" style="width:100%;padding:10px 12px;border:1.5px solid var(--border);border-radius:8px;font-family:'DM Sans',sans-serif;font-size:.92rem;background:var(--surface);color:var(--text);outline:none"/>
+    </div>`;
+  const regBtn = document.getElementById('regBtn');
+  if(regBtn) regBtn.insertAdjacentHTML('beforebegin', payHtml);
+  const payMethodSel = document.getElementById('payMethod');
+  if(payMethodSel) payMethodSel.addEventListener('change', function(){
+    document.getElementById('txGroup').style.display = this.value ? 'block' : 'none';
+  });
+})();
+
+/* ── Override addPlayer to also POST to backend ── */
+const _origAddPlayer = window.addPlayer;
+window.addPlayer = async function() {
+  const name   = document.getElementById('regName').value.trim();
+  const gameId = document.getElementById('regGameId').value.trim();
+  const team   = document.getElementById('regTeam').value.trim();
+  if(!name || !gameId || !team) { _origAddPlayer && _origAddPlayer(); return; }
+  // Run local registration
+  _origAddPlayer && _origAddPlayer();
+  // Also POST to backend if token exists
+  const token = localStorage.getItem('cl2026_token');
+  if(!token) return;
+  const payMethod = (document.getElementById('payMethod')||{}).value || '';
+  const txId      = (document.getElementById('txIdInput')||{}).value.trim() || '';
+  const tourneys  = await fetch('http://localhost:3000/tournaments').then(r=>r.json()).catch(()=>[]);
+  const firstT    = tourneys[0];
+  if(!firstT) return;
+  fetch('http://localhost:3000/api/registrations', {
+    method:'POST', headers:{'Content-Type':'application/json','Authorization':'Bearer '+token},
+    body: JSON.stringify({tournamentId:firstT.id,playerName:name,teamName:team,paymentMethod:payMethod,txId})
+  }).catch(()=>{});
+};
+
+/* ── Scroll reveal ── */
+const _sio = new IntersectionObserver(entries => {
+  entries.forEach(e => { if(e.isIntersecting){e.target.style.opacity='1';e.target.style.transform='none';_sio.unobserve(e.target);} });
+}, {threshold:0.08});
+document.querySelectorAll('.form-card,.participants-card,.tbl-wrap,.submit-card').forEach((el,i) => {
+  el.style.opacity='0';el.style.transform='translateY(20px)';el.style.transition=`opacity .6s ${i*.1}s ease,transform .6s ${i*.1}s ease`;
+  _sio.observe(el);
+});
+</script>
+<script src="theme.js"></script>
+</body>
+</html>

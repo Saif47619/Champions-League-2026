@@ -1,0 +1,1032 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><script>
+(function(){
+  var t = localStorage.getItem('cl2026-theme') ||
+          ((window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light');
+  document.documentElement.setAttribute('data-theme', t);
+})();
+</script>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Players · Champions League 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;700;800;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --bg:#f5f4f0;--surface:#fff;--border:#e2e0d9;
+  --text:#111110;--muted:#6b6960;
+  --blue:#1a3fa8;--gold:#d4a017;
+  --nav:68px;--r:8px;--rl:14px;
+  --ease:.22s cubic-bezier(.4,0,.2,1);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+a{text-decoration:none;color:inherit}
+ul{list-style:none}
+
+/* NAV */
+.site-header{position:fixed;top:0;left:0;right:0;z-index:999;height:var(--nav);background:rgba(245,244,240,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+.nav-inner{max-width:1200px;margin:0 auto;padding:0 24px;height:100%;display:flex;align-items:center;justify-content:space-between}
+.logo{display:flex;align-items:center;gap:10px}
+.logo-icon{width:34px;height:34px;background:var(--blue);border-radius:50%;display:flex;align-items:center;justify-content:center}
+.logo-icon svg{width:16px;height:16px;fill:#fff}
+.logo-name{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:1.1rem;text-transform:uppercase;letter-spacing:.04em}
+.logo-name span{color:var(--gold)}
+.nav-links{display:flex;gap:4px}
+.nav-links a{padding:7px 15px;border-radius:6px;font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:.9rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);transition:var(--ease)}
+.nav-links a:hover{background:var(--border);color:var(--text)}
+.nav-links a.active{background:var(--blue);color:#fff}
+.burger{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:8px}
+.burger span{display:block;width:22px;height:2px;background:var(--text);border-radius:2px}
+
+/* PAGE */
+.page{padding-top:var(--nav)}
+.page-hero{background:#111110;padding:60px 24px 50px}
+.page-hero .inner{max-width:1200px;margin:0 auto}
+.page-hero .label{font-family:'Barlow Condensed',sans-serif;font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:8px}
+.page-hero h1{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:clamp(2.4rem,6vw,5rem);text-transform:uppercase;color:#fff;line-height:1;margin-bottom:8px}
+.page-hero p{color:rgba(255,255,255,.55);font-size:1rem}
+.section{max-width:1200px;margin:0 auto;padding:48px 24px 72px}
+.sec-label{font-family:'Barlow Condensed',sans-serif;font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--blue);margin-bottom:8px}
+.sec-title{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:clamp(1.8rem,4vw,2.4rem);text-transform:uppercase;margin-bottom:32px}
+
+/* Existing Key Players Grid */
+.player-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.pcard{background:var(--surface);border:1px solid var(--border);border-radius:var(--rl);overflow:hidden;cursor:pointer;position:relative;transition:transform .25s cubic-bezier(.34,1.56,.64,1),box-shadow .25s ease}
+.pcard:hover{transform:scale(1.04) translateY(-4px);box-shadow:0 12px 40px rgba(0,0,0,.14);z-index:2}
+.pcard::after{content:'View Profile';position:absolute;inset:0;background:rgba(26,63,168,.85);color:#fff;font-family:'Barlow Condensed',sans-serif;font-size:1rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .2s ease;border-radius:var(--rl)}
+.pcard:hover::after{opacity:1}
+.pcard-photo{width:100%;aspect-ratio:1/1;overflow:hidden;position:relative}
+.pcard-photo img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block;transition:transform .4s ease}
+.pcard:hover .pcard-photo img{transform:scale(1.06)}
+.pcard-photo .fallback{position:absolute;inset:0;display:none;align-items:center;justify-content:center;font-family:'Barlow Condensed',sans-serif;font-size:4rem;font-weight:900;color:rgba(255,255,255,.15)}
+.pcard-body{padding:16px 18px 18px}
+.pcard-num{margin-bottom:3px}
+.pcard-name{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:1.15rem;text-transform:uppercase;letter-spacing:.02em;margin-bottom:3px}
+.pcard-club{font-size:.83rem;color:var(--muted);margin-bottom:8px}
+.pcard-rank{font-size:.95rem}
+.tag{display:inline-block;padding:2px 9px;background:rgba(26,63,168,.08);color:var(--blue);border-radius:20px;font-size:.72rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+
+/* Existing modal */
+#overlay{display:none;position:fixed;inset:0;background:rgba(10,10,10,.65);backdrop-filter:blur(6px);z-index:2000;align-items:center;justify-content:center;padding:20px}
+#overlay.on{display:flex}
+#modal{background:var(--surface);border-radius:var(--rl);max-width:680px;width:100%;max-height:90vh;overflow-y:auto;position:relative;animation:popIn .3s cubic-bezier(.34,1.4,.64,1) both}
+@keyframes popIn{from{opacity:0;transform:scale(.88) translateY(20px)}to{opacity:1;transform:none}}
+.modal-close{position:absolute;top:14px;right:14px;width:34px;height:34px;border-radius:50%;background:var(--bg);border:1px solid var(--border);font-size:.85rem;cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:5;transition:var(--ease)}
+.modal-close:hover{background:var(--border)}
+.modal-grid{display:grid;grid-template-columns:1fr 1.4fr}
+.modal-img{overflow:hidden;border-radius:var(--rl) 0 0 var(--rl);background:#111;position:relative}
+.modal-img img{width:100%;height:100%;object-fit:cover;object-position:top center;min-height:300px;display:block}
+.modal-img .m-fallback{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:5rem;opacity:.2;font-family:'Barlow Condensed',sans-serif;font-weight:900;color:#fff}
+.modal-info{padding:28px 26px}
+.modal-name{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:1.9rem;text-transform:uppercase;line-height:1.05;margin:10px 0 4px}
+.modal-club{font-size:.88rem;color:var(--muted);margin-bottom:8px}
+.modal-rank{font-size:1rem;margin-bottom:14px}
+.modal-bio{font-size:.9rem;color:var(--muted);line-height:1.7;padding-top:14px;border-top:1px solid var(--border);margin-bottom:20px}
+.modal-stats{display:flex;gap:12px}
+.stat{flex:1;text-align:center;padding:12px 6px;background:var(--bg);border-radius:var(--r);border:1px solid var(--border)}
+.stat-val{display:block;font-family:'Barlow Condensed',sans-serif;font-size:1.9rem;font-weight:900;color:var(--blue);line-height:1}
+.stat-key{display:block;font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-top:3px}
+
+/* ══════════════════════════════════════
+   PLAYER CARD SECTION — ENHANCED LAB 10
+══════════════════════════════════════ */
+
+/* Dark banner */
+.pc-banner{background:#111110;padding:56px 24px}
+.pc-banner .pc-b-inner{max-width:1200px;margin:0 auto}
+.pc-banner .pc-b-label{font-family:'Barlow Condensed',sans-serif;font-size:.78rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-bottom:10px}
+.pc-banner h2{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:clamp(2.2rem,5vw,3.8rem);text-transform:uppercase;color:#fff;line-height:.95;margin-bottom:12px}
+.pc-banner p{color:rgba(255,255,255,.5);font-size:.97rem;max-width:600px;line-height:1.65}
+
+/* Section wrapper */
+.pc-section{background:var(--bg);padding:48px 24px 88px}
+.pc-inner{max-width:1200px;margin:0 auto}
+
+/* ── CONTROLS ── */
+.pc-controls{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:28px;align-items:center}
+.pc-search-wrap{position:relative;flex:1;min-width:200px;max-width:340px}
+.pc-search-wrap .pc-search-icon{position:absolute;left:13px;top:50%;transform:translateY(-50%);width:15px;height:15px;pointer-events:none;color:var(--muted)}
+.pc-search{width:100%;padding:10px 14px 10px 38px;border:1px solid var(--border);border-radius:var(--r);background:var(--surface);font-family:'DM Sans',sans-serif;font-size:.9rem;color:var(--text);outline:none;transition:border-color var(--ease),box-shadow var(--ease)}
+.pc-search:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(26,63,168,.1)}
+.pc-search::placeholder{color:var(--muted)}
+
+/* Game filter */
+.pc-selects{display:flex;gap:8px;flex-wrap:wrap}
+.pc-select{padding:9px 14px;border-radius:var(--r);border:1px solid var(--border);background:var(--surface);font-family:'DM Sans',sans-serif;font-size:.88rem;color:var(--text);cursor:pointer;outline:none;transition:var(--ease)}
+.pc-select:focus{border-color:var(--blue)}
+
+.pc-filters{display:flex;gap:6px;flex-wrap:wrap}
+.pc-filter-btn{padding:9px 15px;border-radius:var(--r);border:1px solid var(--border);background:var(--surface);font-family:'Barlow Condensed',sans-serif;font-size:.82rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);cursor:pointer;transition:var(--ease)}
+.pc-filter-btn:hover{background:var(--border);color:var(--text)}
+.pc-filter-btn.active{background:var(--blue);color:#fff;border-color:var(--blue)}
+
+.pc-count-badge{font-family:'Barlow Condensed',sans-serif;font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-left:auto;white-space:nowrap}
+
+/* ── STATES ── */
+.pc-loading{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:300px;gap:18px}
+.pc-spinner{width:42px;height:42px;border:3px solid var(--border);border-top-color:var(--blue);border-radius:50%;animation:spin .75s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.pc-loading-text{font-family:'Barlow Condensed',sans-serif;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.pc-error{display:none;background:var(--surface);border:1px solid #f0c0c0;border-radius:var(--rl);padding:36px 28px;text-align:center;max-width:420px;margin:40px auto}
+.pc-error .pc-err-icon{font-size:2.6rem;margin-bottom:14px}
+.pc-error h3{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:1.3rem;text-transform:uppercase;color:#c0392b;margin-bottom:8px}
+.pc-error p{color:var(--muted);font-size:.9rem;line-height:1.65;margin-bottom:20px}
+.pc-retry{padding:10px 24px;background:var(--blue);color:#fff;border:none;border-radius:var(--r);font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:.9rem;letter-spacing:.07em;text-transform:uppercase;cursor:pointer;transition:var(--ease)}
+.pc-retry:hover{background:#152d80;transform:translateY(-1px)}
+.pc-empty{display:none;text-align:center;padding:56px 20px;color:var(--muted)}
+.pc-empty .pc-empty-icon{font-size:3rem;margin-bottom:14px}
+.pc-empty p{font-family:'Barlow Condensed',sans-serif;font-size:1.1rem;text-transform:uppercase;letter-spacing:.07em}
+
+/* ── CARD GRID ── */
+.pc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+
+/* ── FLIP CARD ── */
+.pccard-wrapper{perspective:1000px;cursor:pointer}
+.pccard-inner{
+  position:relative;
+  width:100%;
+  transform-style:preserve-3d;
+  transition:transform .65s cubic-bezier(.34,1,.64,1);
+  border-radius:var(--rl);
+}
+.pccard-wrapper:hover .pccard-inner,
+.pccard-wrapper.flipped .pccard-inner{
+  transform:rotateY(180deg);
+}
+/* Front & Back */
+.pccard-front, .pccard-back{
+  backface-visibility:hidden;
+  -webkit-backface-visibility:hidden;
+  border-radius:var(--rl);
+  overflow:hidden;
+  border:1px solid var(--border);
+}
+.pccard-front{
+  background:var(--surface);
+  position:relative;
+}
+.pccard-back{
+  background:linear-gradient(160deg,#0b1638 0%,#1a3fa8 60%,#2d5bcc 100%);
+  position:absolute;
+  inset:0;
+  transform:rotateY(180deg);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+  color:#fff;
+}
+
+/* Diamond badge for top-ranked */
+.pc-diamond-badge{
+  position:absolute;top:8px;left:8px;z-index:10;
+  width:36px;height:36px;
+  background:linear-gradient(135deg,#d4a017,#f5d062);
+  clip-path:polygon(50% 0%,100% 50%,50% 100%,0% 50%);
+  display:flex;align-items:center;justify-content:center;
+  font-size:.6rem;font-weight:900;color:#111;
+  letter-spacing:.02em;text-align:center;
+  box-shadow:0 2px 12px rgba(212,160,23,.6);
+  animation:diamondPulse 2s ease-in-out infinite;
+}
+@keyframes diamondPulse{
+  0%,100%{box-shadow:0 2px 12px rgba(212,160,23,.6)}
+  50%{box-shadow:0 2px 24px rgba(212,160,23,.9),0 0 32px rgba(212,160,23,.3)}
+}
+
+.pc-badge-rating{
+  position:absolute;top:10px;right:10px;z-index:3;
+  background:rgba(17,17,16,.88);
+  border-radius:7px;padding:6px 9px;text-align:center;line-height:1;
+}
+.pc-badge-rating .r-val{display:block;font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:1.2rem;line-height:1}
+.pc-badge-rating .r-lbl{display:block;font-family:'Barlow Condensed',sans-serif;font-size:.5rem;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.4);font-weight:600;margin-top:2px}
+.pc-badge-pos{
+  position:absolute;bottom:10px;left:10px;z-index:3;
+  background:rgba(26,63,168,.9);color:#fff;
+  font-family:'Barlow Condensed',sans-serif;
+  font-weight:700;font-size:.66rem;letter-spacing:.09em;text-transform:uppercase;
+  padding:4px 8px;border-radius:20px;
+}
+
+/* Photo front */
+.pccard-photo{
+  width:100%;aspect-ratio:3/4;overflow:hidden;position:relative;
+  background:linear-gradient(160deg,#0b1638 0%,#1a3fa8 65%,#2d5bcc 100%);
+}
+.pccard-photo img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block}
+.pc-fb{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}
+.pc-fb-flag{font-size:3rem;filter:drop-shadow(0 2px 8px rgba(0,0,0,.5))}
+.pc-fb-init{font-family:'Barlow Condensed',sans-serif;font-size:3.4rem;font-weight:900;color:rgba(255,255,255,.13);line-height:1;letter-spacing:-.02em}
+
+/* Card body front */
+.pccard-body{padding:13px 14px 15px;background:var(--surface)}
+.pccard-name{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:1.08rem;text-transform:uppercase;letter-spacing:.02em;margin-bottom:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pccard-nat{font-size:.78rem;color:var(--muted);margin-bottom:8px;display:flex;align-items:center;gap:5px}
+.pccard-club{font-size:.75rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-top:8px;border-top:1px solid var(--border);margin-top:2px;font-weight:500}
+.pccard-stats{display:flex;gap:5px;margin-top:9px}
+.pc-mstat{flex:1;text-align:center;background:var(--bg);border:1px solid var(--border);border-radius:6px;padding:6px 3px 5px}
+.pc-mstat-val{display:block;font-family:'Barlow Condensed',sans-serif;font-size:1.15rem;font-weight:900;color:var(--blue);line-height:1}
+.pc-mstat-key{display:block;font-size:.58rem;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin-top:2px}
+
+/* Card back */
+.pccard-back-name{font-family:'Barlow Condensed',sans-serif;font-size:1.4rem;font-weight:900;text-transform:uppercase;margin-bottom:6px;text-align:center}
+.pccard-back-club{font-size:.85rem;opacity:.7;margin-bottom:18px;text-align:center}
+.pccard-back-stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;margin-bottom:18px}
+.pccard-back-stat{background:rgba(255,255,255,.1);border-radius:8px;padding:10px 6px;text-align:center}
+.pccard-back-stat-val{font-family:'Barlow Condensed',sans-serif;font-size:1.6rem;font-weight:900;line-height:1;color:#fff}
+.pccard-back-stat-key{font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;opacity:.6;margin-top:2px}
+.pccard-back-rating{font-family:'Barlow Condensed',sans-serif;font-size:3rem;font-weight:900;line-height:1}
+.pccard-back-rating-lbl{font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;opacity:.5;margin-top:2px}
+.pccard-back-hint{font-size:.7rem;opacity:.4;margin-top:14px;letter-spacing:.08em;text-transform:uppercase}
+.pccard-back-detail-btn{
+  margin-top:12px;padding:8px 20px;
+  border:1px solid rgba(255,255,255,.5);border-radius:20px;
+  background:transparent;color:#fff;
+  font-family:'Barlow Condensed',sans-serif;font-size:.78rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+  cursor:pointer;transition:var(--ease);
+}
+.pccard-back-detail-btn:hover{background:rgba(255,255,255,.15)}
+
+/* ── PLAYER CARD MODAL ── */
+#pc-overlay{display:none;position:fixed;inset:0;background:rgba(10,10,10,.75);backdrop-filter:blur(8px);z-index:3000;align-items:center;justify-content:center;padding:20px}
+#pc-overlay.on{display:flex}
+#pc-modal{background:var(--surface);border-radius:var(--rl);max-width:720px;width:100%;max-height:92vh;overflow-y:auto;position:relative;animation:pcPopIn .32s cubic-bezier(.34,1.4,.64,1) both}
+@keyframes pcPopIn{from{opacity:0;transform:scale(.86) translateY(28px)}to{opacity:1;transform:none}}
+.pc-m-close{position:absolute;top:14px;right:14px;width:36px;height:36px;border-radius:50%;background:var(--bg);border:1px solid var(--border);font-size:.85rem;cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:5;transition:var(--ease)}
+.pc-m-close:hover{background:var(--border)}
+.pc-m-layout{display:grid;grid-template-columns:1fr 1.55fr}
+.pc-m-img{overflow:hidden;border-radius:var(--rl) 0 0 var(--rl);background:linear-gradient(160deg,#0b1638,#1a3fa8);position:relative;min-height:340px}
+.pc-m-img img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block}
+.pc-m-fb{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}
+.pc-m-fb-flag{font-size:4rem;filter:drop-shadow(0 2px 10px rgba(0,0,0,.4))}
+.pc-m-fb-init{font-family:'Barlow Condensed',sans-serif;font-size:6rem;font-weight:900;color:rgba(255,255,255,.1);line-height:1}
+.pc-m-rating{position:absolute;bottom:14px;left:14px;background:rgba(17,17,16,.9);border-radius:var(--r);padding:10px 14px;text-align:center;line-height:1}
+.pc-m-rating .mr-val{display:block;font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:2.2rem;line-height:1}
+.pc-m-rating .mr-lbl{display:block;font-family:'Barlow Condensed',sans-serif;font-size:.58rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.4);margin-top:3px}
+.pc-m-diamond{position:absolute;top:14px;right:14px;width:44px;height:44px;background:linear-gradient(135deg,#d4a017,#f5d062);clip-path:polygon(50% 0%,100% 50%,50% 100%,0% 50%);display:flex;align-items:center;justify-content:center;font-size:.55rem;font-weight:900;color:#111;letter-spacing:.02em;text-align:center}
+.pc-m-info{padding:30px 28px}
+.pc-m-pos-tag{display:inline-block;padding:3px 12px;background:rgba(26,63,168,.1);color:var(--blue);border-radius:20px;font-size:.72rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;margin-bottom:9px}
+.pc-m-name{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:2.1rem;text-transform:uppercase;line-height:1.0;margin-bottom:5px}
+.pc-m-club{font-size:.9rem;color:var(--muted);margin-bottom:2px}
+.pc-m-div{height:1px;background:var(--border);margin:18px 0}
+.pc-m-details{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:20px}
+.pc-m-detail{background:var(--bg);border-radius:var(--r);border:1px solid var(--border);padding:10px 13px}
+.pc-m-detail-lbl{font-size:.65rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.pc-m-detail-val{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:1rem;text-transform:uppercase;letter-spacing:.02em}
+.pc-m-stats{display:flex;gap:10px}
+.pc-ms{flex:1;text-align:center;padding:13px 6px;background:var(--bg);border-radius:var(--r);border:1px solid var(--border)}
+.pc-ms-val{display:block;font-family:'Barlow Condensed',sans-serif;font-size:2rem;font-weight:900;color:var(--blue);line-height:1}
+.pc-ms-key{display:block;font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-top:4px}
+
+/* RANK FILTER TOP BANNER */
+.pc-top-ranked-banner{
+  background:linear-gradient(135deg,#1a3fa8,#0d1638);
+  border-radius:var(--rl);
+  padding:20px 24px;
+  margin-bottom:24px;
+  display:none;
+  align-items:center;
+  gap:16px;
+  border:1px solid rgba(212,160,23,.3);
+}
+.pc-top-ranked-banner.visible{display:flex}
+.pc-trb-icon{font-size:2rem;flex-shrink:0}
+.pc-trb-text h4{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:1rem;text-transform:uppercase;letter-spacing:.06em;color:#fff;margin-bottom:3px}
+.pc-trb-text p{font-size:.82rem;color:rgba(255,255,255,.55)}
+
+/* FOOTER */
+.site-footer{background:#111110;color:rgba(255,255,255,.45);text-align:center;padding:28px 24px;font-size:.85rem}
+.site-footer strong{color:#fff}
+.site-footer a{color:var(--gold)}
+
+/* RESPONSIVE */
+@media(max-width:1100px){.pc-grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:900px){.player-grid{grid-template-columns:repeat(2,1fr)}.pc-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){
+  .pc-grid{grid-template-columns:repeat(2,1fr);gap:12px}
+  .pc-m-layout{grid-template-columns:1fr}
+  .pc-m-img{border-radius:var(--rl) var(--rl) 0 0;min-height:220px}
+}
+@media(max-width:440px){.pc-grid{grid-template-columns:1fr}}
+@media(max-width:600px){
+  .player-grid{grid-template-columns:1fr}
+  .modal-grid{grid-template-columns:1fr}
+  .modal-img{border-radius:var(--rl) var(--rl) 0 0}
+  .modal-img img{min-height:200px;max-height:220px}
+}
+@media(max-width:700px){
+  .burger{display:flex}
+  .nav-links{display:none;position:fixed;top:var(--nav);left:0;right:0;background:var(--surface);border-bottom:1px solid var(--border);flex-direction:column;padding:14px 20px 20px}
+  .nav-links.open{display:flex}
+  .nav-links a{padding:11px 14px;font-size:1rem}
+}
+
+/* ── Dark mode: schedule/leaderboard form inputs ── */
+[data-theme="dark"] .form-group input,
+[data-theme="dark"] .form-group select,
+[data-theme="dark"] .form-group textarea {
+  background: var(--input-bg) !important;
+  border-color: var(--input-border) !important;
+  color: var(--input-text) !important;
+}
+[data-theme="dark"] .submit-card-head {
+  background: #010409;
+}
+[data-theme="dark"] .submit-card-body {
+  background: var(--surface);
+}
+[data-theme="dark"] .lb-row-gold,
+[data-theme="dark"] .lb-row-silver,
+[data-theme="dark"] .lb-row-bronze {
+  opacity: 0.9;
+}
+[data-theme="dark"] .legend {
+  color: var(--muted);
+}
+
+</style>
+<link rel="stylesheet" href="theme.css"/>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="nav-inner">
+    <a href="index.html" class="logo">
+      <div class="logo-icon"><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.6L22 9.6l-5 4.8 1.2 6.8L12 18l-6.2 3.2L7 14.4 2 9.6l7.1-1L12 2z"/></svg></div>
+      <span class="logo-name">CL <span>2026</span></span>
+    </a>
+    <button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+    <ul class="nav-links" id="nav">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="schedule.html">Schedule</a></li>
+      <li><a href="players.html" class="active">Players</a></li>
+      <li><a href="leaderboard.html">Leaderboard</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="signup.html">Sign Up</a></li>
+    </ul>
+  </div>
+</header>
+
+<main class="page">
+
+  <!-- PAGE HERO -->
+  <div class="page-hero">
+    <div class="inner">
+      <p class="label">Season 2025/26</p>
+      <h1>Key Players</h1>
+      <p>Click any card to view full profile, stats, and biography.</p>
+    </div>
+  </div>
+
+  <!-- EXISTING KEY PLAYERS -->
+  <div class="section">
+    <p class="sec-label">Ones to Watch</p>
+    <h2 class="sec-title">Player Profiles</h2>
+    <div class="player-grid" id="player-grid"></div>
+  </div>
+
+  <!-- PLAYER CARD BANNER -->
+  <div class="pc-banner">
+    <div class="pc-b-inner">
+      <p class="pc-b-label">Fetch API · Local Storage · Live Filtering</p>
+      <h2>Player Cards</h2>
+      <p>Dynamic player cards powered by the Fetch API with local storage caching. Search by name, filter by club/game, filter by rank, and hover cards to flip them for detailed stats. Top-ranked players earn a diamond badge ◆</p>
+    </div>
+  </div>
+
+  <!-- PLAYER CARD SECTION -->
+  <div class="pc-section">
+    <div class="pc-inner">
+
+      <!-- Controls -->
+      <div class="pc-controls">
+        <!-- Search by name -->
+        <div class="pc-search-wrap">
+          <svg class="pc-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+          </svg>
+          <input id="pc-search" class="pc-search" type="text" placeholder="Search players, clubs…" autocomplete="off" aria-label="Search players"/>
+        </div>
+
+        <!-- Filter by game/club -->
+        <div class="pc-selects">
+          <select id="pc-game-filter" class="pc-select" aria-label="Filter by Club">
+            <option value="">All Clubs</option>
+            <option>Real Madrid</option>
+            <option>Manchester City</option>
+            <option>FC Barcelona</option>
+            <option>Liverpool FC</option>
+            <option>Arsenal FC</option>
+            <option>Bayern München</option>
+            <option>Atlético Madrid</option>
+          </select>
+        </div>
+
+        <!-- Filter by position -->
+        <div class="pc-filters" id="pc-filters">
+          <button class="pc-filter-btn active" data-pos="All">All</button>
+          <button class="pc-filter-btn" data-pos="Forward">Forward</button>
+          <button class="pc-filter-btn" data-pos="Midfielder">Midfielder</button>
+          <button class="pc-filter-btn" data-pos="Defender">Defender</button>
+          <button class="pc-filter-btn" data-pos="Goalkeeper">Goalkeeper</button>
+        </div>
+
+        <!-- Filter by rank -->
+        <div class="pc-selects">
+          <select id="pc-rank-filter" class="pc-select" aria-label="Filter by Rank">
+            <option value="">All Ranks</option>
+            <option value="elite">Elite (90+)</option>
+            <option value="excellent">Excellent (85-89)</option>
+            <option value="good">Good (80-84)</option>
+          </select>
+        </div>
+
+        <span class="pc-count-badge" id="pc-count"></span>
+      </div>
+
+      <!-- Top-ranked notice -->
+      <div class="pc-top-ranked-banner" id="pc-top-banner">
+        <span class="pc-trb-icon">◆</span>
+        <div class="pc-trb-text">
+          <h4>Top Ranked Players</h4>
+          <p>Players with diamond badges ◆ are elite-rated (90+). Hover to flip cards for full stats.</p>
+        </div>
+      </div>
+
+      <!-- Loading -->
+      <div class="pc-loading" id="pc-loading">
+        <div class="pc-spinner"></div>
+        <span class="pc-loading-text">Fetching player data…</span>
+      </div>
+
+      <!-- Error -->
+      <div class="pc-error" id="pc-error">
+        <div class="pc-err-icon">⚠️</div>
+        <h3>Failed to Load</h3>
+        <p>We couldn't retrieve player data. Check your connection or the API may be temporarily unavailable.</p>
+        <button class="pc-retry" onclick="fetchPlayers()">Try Again</button>
+      </div>
+
+      <!-- Empty -->
+      <div class="pc-empty" id="pc-empty">
+        <div class="pc-empty-icon">🔍</div>
+        <p>No players match your search</p>
+      </div>
+
+      <!-- Cards grid -->
+      <div class="pc-grid" id="pc-grid"></div>
+
+    </div>
+  </div>
+
+</main>
+
+<!-- Existing Key Players Modal -->
+<div id="overlay" onclick="if(event.target===this)closeModal()">
+  <div id="modal"></div>
+</div>
+
+<!-- Player Card Modal -->
+<div id="pc-overlay" onclick="if(event.target===this)closePcModal()">
+  <div id="pc-modal"></div>
+</div>
+
+<footer class="site-footer">
+  <p>© 2026 <strong>Champions League 2026</strong>. All rights reserved. &nbsp;·&nbsp; <a href="contact.html">Contact Us</a></p>
+</footer>
+
+<script>
+/* ═══════════════════════════════════════════════════════
+   BURGER
+═══════════════════════════════════════════════════════ */
+document.getElementById('burger').addEventListener('click', () =>
+  document.getElementById('nav').classList.toggle('open')
+);
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') { closeModal(); closePcModal(); }
+});
+
+/* ═══════════════════════════════════════════════════════
+   PLAYER IMAGES — base64 SVG illustrations
+═══════════════════════════════════════════════════════ */
+const PLAYER_IMGS = {
+  "mbappe":"data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 400'%3E%3Crect width='300' height='400' fill='%231a1a2e'/%3E%3Cellipse cx='150' cy='230' rx='100' ry='120' fill='%23e8c84a' opacity='.18'/%3E%3Crect x='128' y='295' width='20' height='50' rx='6' fill='%23e8c84a'/%3E%3Crect x='152' y='295' width='20' height='50' rx='6' fill='%23e8c84a'/%3E%3Cpath d='M105,195L108,290Q140,300,160,300Q180,300,192,290L195,195Q175,185,150,183Q125,185,105,195Z' fill='%231a1a2e'/%3E%3Crect x='143' y='168' width='14' height='20' rx='5' fill='%238B5A2B'/%3E%3Cellipse cx='150' cy='155' rx='32' ry='36' fill='%238B5A2B'/%3E%3Cellipse cx='138' cy='155' rx='9' ry='7' fill='white'/%3E%3Cellipse cx='162' cy='155' rx='9' ry='7' fill='white'/%3E%3Cellipse cx='139' cy='156' rx='5' ry='5' fill='%232c1810'/%3E%3Cellipse cx='163' cy='156' rx='5' ry='5' fill='%232c1810'/%3E%3Ctext x='150' y='386' text-anchor='middle' font-family='Arial Black' font-size='14' font-weight='900' fill='white'%3EMBAPPÉ%3C/text%3E%3C/svg%3E",
+  "haaland":"data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 400'%3E%3Crect width='300' height='400' fill='%236cabdd'/%3E%3Cellipse cx='150' cy='230' rx='100' ry='120' fill='white' opacity='.15'/%3E%3Crect x='128' y='295' width='20' height='50' rx='6' fill='white'/%3E%3Crect x='152' y='295' width='20' height='50' rx='6' fill='white'/%3E%3Cpath d='M105,195L108,290Q140,300,160,300Q180,300,192,290L195,195Q175,185,150,183Q125,185,105,195Z' fill='%236cabdd'/%3E%3Crect x='143' y='168' width='14' height='20' rx='5' fill='%23FDBCB4'/%3E%3Cellipse cx='150' cy='155' rx='32' ry='36' fill='%23FDBCB4'/%3E%3Cellipse cx='138' cy='155' rx='9' ry='7' fill='white'/%3E%3Cellipse cx='162' cy='155' rx='9' ry='7' fill='white'/%3E%3Cellipse cx='139' cy='156' rx='5' ry='5' fill='%232c1810'/%3E%3Cellipse cx='163' cy='156' rx='5' ry='5' fill='%232c1810'/%3E%3Ctext x='150' y='386' text-anchor='middle' font-family='Arial Black' font-size='14' font-weight='900' fill='white'%3EHAALAND%3C/text%3E%3C/svg%3E",
+  "vinicius":"data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 400'%3E%3Crect width='300' height='400' fill='%23FEBE10'/%3E%3Cellipse cx='150' cy='230' rx='100' ry='120' fill='%231a1a2e' opacity='.2'/%3E%3Crect x='128' y='295' width='20' height='50' rx='6' fill='%231a1a2e'/%3E%3Crect x='152' y='295' width='20' height='50' rx='6' fill='%231a1a2e'/%3E%3Cpath d='M105,195L108,290Q140,300,160,300Q180,300,192,290L195,195Q175,185,150,183Q125,185,105,195Z' fill='%23FEBE10'/%3E%3Crect x='143' y='168' width='14' height='20' rx='5' fill='%237B4F2E'/%3E%3Cellipse cx='150' cy='155' rx='32' ry='36' fill='%237B4F2E'/%3E%3Cellipse cx='138' cy='155' rx='9' ry='7' fill='white'/%3E%3Cellipse cx='162' cy='155' rx='9' ry='7' fill='white'/%3E%3Cellipse cx='139' cy='156' rx='5' ry='5' fill='%232c1810'/%3E%3Cellipse cx='163' cy='156' rx='5' ry='5' fill='%232c1810'/%3E%3Ctext x='150' y='386' text-anchor='middle' font-family='Arial Black' font-size='12' font-weight='900' fill='%231a1a2e'%3EVINICIUS JR%3C/text%3E%3C/svg%3E",
+  "bellingham":"data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 400'%3E%3Crect width='300' height='400' fill='%231a1a2e'/%3E%3Cellipse cx='150' cy='230' rx='100' ry='120' fill='%23e8c84a' opacity='.18'/%3E%3Crect x='128' y='295' width='20' height='50' rx='6' fill='%23e8c84a'/%3E%3Crect x='152' y='295' width='20' height='50' rx='6' fill='%23e8c84a'/%3E%3Cpath d='M105,195L108,290Q140,300,160,300Q180,300,192,290L195,195Q175,185,150,183Q125,185,105,195Z' fill='%231a1a2e'/%3E%3Crect x='143' y='168' width='14' height='20' rx='5' fill='%23C68642'/%3E%3Cellipse cx='150' cy='155' rx='32' ry='36' fill='%23C68642'/%3E%3Cellipse cx='138' cy='155' rx='9' ry='7' fill='white'/%3E%3Cellipse cx='162' cy='155' rx='9' ry='7' fill='white'/%3E%3Cellipse cx='139' cy='156' rx='5' ry='5' fill='%232c1810'/%3E%3Cellipse cx='163' cy='156' rx='5' ry='5' fill='%232c1810'/%3E%3Ctext x='150' y='386' text-anchor='middle' font-family='Arial Black' font-size='12' font-weight='900' fill='white'%3EBELLINGHAM%3C/text%3E%3C/svg%3E",
+  "foden":"data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 400'%3E%3Crect width='300' height='400' fill='%236cabdd'/%3E%3Cellipse cx='150' cy='230' rx='100' ry='120' fill='white' opacity='.15'/%3E%3Crect x='128' y='295' width='20' height='50' rx='6' fill='white'/%3E%3Crect x='152' y='295' width='20' height='50' rx='6' fill='white'/%3E%3Cpath d='M105,195L108,290Q140,300,160,300Q180,300,192,290L195,195Q175,185,150,183Q125,185,105,195Z' fill='%236cabdd'/%3E%3Crect x='143' y='168' width='14' height='20' rx='5' fill='%23FDBCB4'/%3E%3Cellipse cx='150' cy='155' rx='32' ry='36' fill='%23FDBCB4'/%3E%3Cellipse cx='138' cy='155' rx='9' ry='7' fill='white'/%3E%3Cellipse cx='162' cy='155' rx='9' ry='7' fill='white'/%3E%3Cellipse cx='139' cy='156' rx='5' ry='5' fill='%232c1810'/%3E%3Cellipse cx='163' cy='156' rx='5' ry='5' fill='%232c1810'/%3E%3Ctext x='150' y='386' text-anchor='middle' font-family='Arial Black' font-size='14' font-weight='900' fill='white'%3EFODEN%3C/text%3E%3C/svg%3E",
+  "salah":"data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 400'%3E%3Crect width='300' height='400' fill='%23c8102e'/%3E%3Cellipse cx='150' cy='230' rx='100' ry='120' fill='white' opacity='.15'/%3E%3Crect x='128' y='295' width='20' height='50' rx='6' fill='white'/%3E%3Crect x='152' y='295' width='20' height='50' rx='6' fill='white'/%3E%3Cpath d='M105,195L108,290Q140,300,160,300Q180,300,192,290L195,195Q175,185,150,183Q125,185,105,195Z' fill='%23c8102e'/%3E%3Crect x='143' y='168' width='14' height='20' rx='5' fill='%237B4F2E'/%3E%3Cellipse cx='150' cy='155' rx='32' ry='36' fill='%237B4F2E'/%3E%3Cellipse cx='138' cy='155' rx='9' ry='7' fill='white'/%3E%3Cellipse cx='162' cy='155' rx='9' ry='7' fill='white'/%3E%3Cellipse cx='139' cy='156' rx='5' ry='5' fill='%232c1810'/%3E%3Cellipse cx='163' cy='156' rx='5' ry='5' fill='%232c1810'/%3E%3Ctext x='150' y='386' text-anchor='middle' font-family='Arial Black' font-size='14' font-weight='900' fill='white'%3ESALAH%3C/text%3E%3C/svg%3E",
+  "kane":"data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 400'%3E%3Crect width='300' height='400' fill='%23dc052d'/%3E%3Cellipse cx='150' cy='230' rx='100' ry='120' fill='white' opacity='.15'/%3E%3Crect x='128' y='295' width='20' height='50' rx='6' fill='white'/%3E%3Crect x='152' y='295' width='20' height='50' rx='6' fill='white'/%3E%3Cpath d='M105,195L108,290Q140,300,160,300Q180,300,192,290L195,195Q175,185,150,183Q125,185,105,195Z' fill='%23dc052d'/%3E%3Crect x='143' y='168' width='14' height='20' rx='5' fill='%23FDBCB4'/%3E%3Cellipse cx='150' cy='155' rx='32' ry='36' fill='%23FDBCB4'/%3E%3Cellipse cx='138' cy='155' rx='9' ry='7' fill='white'/%3E%3Cellipse cx='162' cy='155' rx='9' ry='7' fill='white'/%3E%3Cellipse cx='139' cy='156' rx='5' ry='5' fill='%232c1810'/%3E%3Cellipse cx='163' cy='156' rx='5' ry='5' fill='%232c1810'/%3E%3Ctext x='150' y='386' text-anchor='middle' font-family='Arial Black' font-size='14' font-weight='900' fill='white'%3EKANE%3C/text%3E%3C/svg%3E",
+  "pedri":"data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 400'%3E%3Crect width='300' height='400' fill='%23a50044'/%3E%3Cellipse cx='150' cy='230' rx='100' ry='120' fill='%23004d98' opacity='.3'/%3E%3Crect x='128' y='295' width='20' height='50' rx='6' fill='%23004d98'/%3E%3Crect x='152' y='295' width='20' height='50' rx='6' fill='%23004d98'/%3E%3Cpath d='M105,195L108,290Q140,300,160,300Q180,300,192,290L195,195Q175,185,150,183Q125,185,105,195Z' fill='%23a50044'/%3E%3Crect x='143' y='168' width='14' height='20' rx='5' fill='%23C68642'/%3E%3Cellipse cx='150' cy='155' rx='32' ry='36' fill='%23C68642'/%3E%3Cellipse cx='138' cy='155' rx='9' ry='7' fill='white'/%3E%3Cellipse cx='162' cy='155' rx='9' ry='7' fill='white'/%3E%3Cellipse cx='139' cy='156' rx='5' ry='5' fill='%232c1810'/%3E%3Cellipse cx='163' cy='156' rx='5' ry='5' fill='%232c1810'/%3E%3Ctext x='150' y='386' text-anchor='middle' font-family='Arial Black' font-size='14' font-weight='900' fill='white'%3EPEDRI%3C/text%3E%3C/svg%3E",
+  "default":"data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 400'%3E%3Crect width='300' height='400' fill='%231a3fa8'/%3E%3Cellipse cx='150' cy='180' rx='60' ry='70' fill='%23d4a017' opacity='.3'/%3E%3Ccircle cx='150' cy='160' r='50' fill='%23e0e0e0'/%3E%3Cellipse cx='150' cy='310' rx='80' ry='60' fill='%23e0e0e0'/%3E%3C/svg%3E"
+};
+
+/* ═══════════════════════════════════════════════════════
+   KEY PLAYERS — static data
+═══════════════════════════════════════════════════════ */
+const keyPlayers = [
+  { name:"Kylian Mbappé", club:"Real Madrid", pos:"Forward", nat:"🇫🇷 France", rank:"⭐⭐⭐⭐⭐", goals:30, assists:10, matches:34, bio:"The fastest player of his generation. Mbappé joined Real Madrid in 2024 and has been utterly unstoppable.", img:PLAYER_IMGS["mbappe"], fallback:"KM" },
+  { name:"Erling Haaland", club:"Manchester City", pos:"Striker", nat:"🇳🇴 Norway", rank:"⭐⭐⭐⭐⭐", goals:35, assists:6, matches:33, bio:"A scoring machine like no other. Haaland has shattered Premier League records.", img:PLAYER_IMGS["haaland"], fallback:"EH" },
+  { name:"Vinicius Jr.", club:"Real Madrid", pos:"Winger", nat:"🇧🇷 Brazil", rank:"⭐⭐⭐⭐⭐", goals:22, assists:14, matches:32, bio:"Electric, unpredictable and impossible to contain. The most feared dribbler in world football.", img:PLAYER_IMGS["vinicius"], fallback:"VJ" },
+  { name:"Jude Bellingham", club:"Real Madrid", pos:"Midfielder", nat:"🏴󠁧󠁢󠁥󠁮󠁧󠁿 England", rank:"⭐⭐⭐⭐⭐", goals:18, assists:12, matches:35, bio:"Box-to-box brilliance. Bellingham controls matches with elite physicality and technical quality.", img:PLAYER_IMGS["bellingham"], fallback:"JB" },
+  { name:"Phil Foden", club:"Manchester City", pos:"Midfielder", nat:"🏴󠁧󠁢󠁥󠁮󠁧󠁿 England", rank:"⭐⭐⭐⭐⭐", goals:20, assists:15, matches:36, bio:"The boy from Stockport who became the best player in England. Foden's close control is magical.", img:PLAYER_IMGS["foden"], fallback:"PF" },
+  { name:"Mohamed Salah", club:"Liverpool FC", pos:"Forward", nat:"🇪🇬 Egypt", rank:"⭐⭐⭐⭐⭐", goals:26, assists:16, matches:37, bio:"Eight stellar seasons at Anfield and still the sharpest attacker in the Premier League.", img:PLAYER_IMGS["salah"], fallback:"MS" },
+  { name:"Pedri", club:"FC Barcelona", pos:"Midfielder", nat:"🇪🇸 Spain", rank:"⭐⭐⭐⭐", goals:10, assists:14, matches:32, bio:"The modern incarnation of Barça's midfield philosophy, reminiscent of their greatest players.", img:PLAYER_IMGS["pedri"], fallback:"PD" },
+  { name:"Harry Kane", club:"Bayern München", pos:"Striker", nat:"🏴󠁧󠁢󠁥󠁮󠁧󠁿 England", rank:"⭐⭐⭐⭐⭐", goals:32, assists:11, matches:35, bio:"The complete centre-forward with lethal delivery in the final third.", img:PLAYER_IMGS["kane"], fallback:"HK" },
+  { name:"Lamine Yamal", club:"FC Barcelona", pos:"Winger", nat:"🇪🇸 Spain", rank:"⭐⭐⭐⭐⭐", goals:16, assists:18, matches:34, bio:"At just 17 he lit up Euro 2024. Yamal's dribbling at pace is extraordinary.", img:PLAYER_IMGS["default"], fallback:"LY" },
+];
+
+(function renderKeyPlayers(){
+  const grid = document.getElementById('player-grid');
+  keyPlayers.forEach((p, i) => {
+    const card = document.createElement('div');
+    card.className = 'pcard';
+    card.tabIndex = 0;
+    card.setAttribute('role','button');
+    card.innerHTML = `
+      <div class="pcard-photo">
+        <img src="${p.img}" alt="${p.name}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"/>
+        <div class="fallback" style="display:none;background:linear-gradient(135deg,#0d1a4a,#1a3fa8)">${p.fallback}</div>
+      </div>
+      <div class="pcard-body">
+        <div class="pcard-num"><span class="tag">${p.pos}</span></div>
+        <div class="pcard-name">${p.name}</div>
+        <div class="pcard-club">${p.club} · ${p.nat}</div>
+        <div class="pcard-rank">${p.rank}</div>
+      </div>`;
+    card.addEventListener('click', () => openModal(i));
+    card.addEventListener('keydown', e => { if(e.key==='Enter'||e.key===' ')openModal(i); });
+    grid.appendChild(card);
+  });
+})();
+
+function openModal(i) {
+  const p = keyPlayers[i];
+  document.getElementById('modal').innerHTML = `
+    <button class="modal-close" onclick="closeModal()" aria-label="Close">✕</button>
+    <div class="modal-grid">
+      <div class="modal-img">
+        <img src="${p.img}" alt="${p.name}" onerror="this.style.display='none'"/>
+        <div class="m-fallback">${p.fallback}</div>
+      </div>
+      <div class="modal-info">
+        <span class="tag">${p.pos}</span>
+        <div class="modal-name">${p.name}</div>
+        <div class="modal-club">${p.club} &nbsp;·&nbsp; ${p.nat}</div>
+        <div class="modal-rank">${p.rank}</div>
+        <div class="modal-bio">${p.bio}</div>
+        <div class="modal-stats">
+          <div class="stat"><span class="stat-val">${p.goals}</span><span class="stat-key">Goals</span></div>
+          <div class="stat"><span class="stat-val">${p.assists}</span><span class="stat-key">Assists</span></div>
+          <div class="stat"><span class="stat-val">${p.matches}</span><span class="stat-key">Matches</span></div>
+        </div>
+      </div>
+    </div>`;
+  document.getElementById('overlay').classList.add('on');
+  document.body.style.overflow = 'hidden';
+}
+function closeModal() {
+  document.getElementById('overlay').classList.remove('on');
+  document.body.style.overflow = '';
+}
+
+/* ═══════════════════════════════════════════════════════
+   PLAYER CARD SECTION — FETCH API + LOCAL STORAGE
+═══════════════════════════════════════════════════════ */
+const STORAGE_KEY = 'cl2026_players_v1';
+const STORAGE_TS  = 'cl2026_players_ts';
+const CACHE_TTL   = 5 * 60 * 1000; // 5 minutes
+
+let pcAllPlayers  = [];
+let pcActivePos   = 'All';
+let pcSearchTerm  = '';
+let pcGameFilter  = '';
+let pcRankFilter  = '';
+
+const $pcLoading = document.getElementById('pc-loading');
+const $pcError   = document.getElementById('pc-error');
+const $pcEmpty   = document.getElementById('pc-empty');
+const $pcGrid    = document.getElementById('pc-grid');
+const $pcCount   = document.getElementById('pc-count');
+const $pcBanner  = document.getElementById('pc-top-banner');
+
+function showState(state) {
+  $pcLoading.style.display = state === 'loading' ? 'flex'  : 'none';
+  $pcError.style.display   = state === 'error'   ? 'block' : 'none';
+  $pcEmpty.style.display   = state === 'empty'   ? 'block' : 'none';
+  $pcGrid.style.display    = state === 'grid'    ? 'grid'  : 'none';
+}
+
+const FLAGS = {
+  'France':'🇫🇷','Portugal':'🇵🇹','Argentina':'🇦🇷','Brazil':'🇧🇷',
+  'Norway':'🇳🇴','England':'🏴󠁧󠁢󠁥󠁮󠁧󠁿','Spain':'🇪🇸','Germany':'🇩🇪',
+  'Belgium':'🇧🇪','Egypt':'🇪🇬','Netherlands':'🇳🇱','Croatia':'🇭🇷',
+  'Poland':'🇵🇱','Italy':'🇮🇹','Austria':'🇦🇹'
+};
+const getFlag = nat => FLAGS[nat] || '🌍';
+
+function ratingColor(r) {
+  if (r >= 90) return '#d4a017'; // gold — elite
+  if (r >= 85) return '#1a3fa8'; // blue — excellent
+  if (r >= 80) return '#27ae60'; // green — good
+  return '#6b6960';
+}
+
+const initials = name =>
+  name.split(' ').filter(Boolean).map(n => n[0]).join('').replace(/[^A-ZÀ-Ž]/gi,'').slice(0,2).toUpperCase();
+
+/* ── Mock data (mirrors api-football v3 structure) ── */
+function buildMockApiResponse() {
+  const raw = [
+    { id:1,  name:"Kylian Mbappé",      age:26, nat:"France",      pos:"Forward",    club:"Real Madrid",      rating:95, goals:30, assists:10, apps:34, img:PLAYER_IMGS["mbappe"] },
+    { id:2,  name:"Erling Haaland",     age:24, nat:"Norway",      pos:"Forward",    club:"Manchester City",  rating:93, goals:35, assists:6,  apps:33, img:PLAYER_IMGS["haaland"] },
+    { id:3,  name:"Vinicius Jr.",        age:24, nat:"Brazil",      pos:"Forward",    club:"Real Madrid",      rating:92, goals:22, assists:14, apps:32, img:PLAYER_IMGS["vinicius"] },
+    { id:4,  name:"Jude Bellingham",    age:21, nat:"England",     pos:"Midfielder", club:"Real Madrid",      rating:91, goals:18, assists:12, apps:35, img:PLAYER_IMGS["bellingham"] },
+    { id:5,  name:"Phil Foden",          age:25, nat:"England",     pos:"Midfielder", club:"Manchester City",  rating:89, goals:20, assists:15, apps:36, img:PLAYER_IMGS["foden"] },
+    { id:6,  name:"Lamine Yamal",        age:17, nat:"Spain",       pos:"Forward",    club:"FC Barcelona",     rating:88, goals:16, assists:18, apps:34, img:PLAYER_IMGS["default"] },
+    { id:7,  name:"Mohamed Salah",       age:32, nat:"Egypt",       pos:"Forward",    club:"Liverpool FC",     rating:90, goals:26, assists:16, apps:37, img:PLAYER_IMGS["salah"] },
+    { id:8,  name:"Pedri",               age:22, nat:"Spain",       pos:"Midfielder", club:"FC Barcelona",     rating:87, goals:10, assists:14, apps:32, img:PLAYER_IMGS["pedri"] },
+    { id:9,  name:"Harry Kane",          age:31, nat:"England",     pos:"Forward",    club:"Bayern München",   rating:91, goals:32, assists:11, apps:35, img:PLAYER_IMGS["kane"] },
+    { id:10, name:"Kevin De Bruyne",     age:33, nat:"Belgium",     pos:"Midfielder", club:"Manchester City",  rating:91, goals:8,  assists:20, apps:30, img:PLAYER_IMGS["default"] },
+    { id:11, name:"Rodri",               age:28, nat:"Spain",       pos:"Midfielder", club:"Manchester City",  rating:92, goals:4,  assists:10, apps:34, img:PLAYER_IMGS["default"] },
+    { id:12, name:"Virgil van Dijk",     age:33, nat:"Netherlands", pos:"Defender",   club:"Liverpool FC",     rating:89, goals:5,  assists:3,  apps:36, img:PLAYER_IMGS["default"] },
+    { id:13, name:"Rúben Dias",          age:27, nat:"Portugal",    pos:"Defender",   club:"Manchester City",  rating:88, goals:2,  assists:2,  apps:34, img:PLAYER_IMGS["default"] },
+    { id:14, name:"Luka Modrić",         age:40, nat:"Croatia",     pos:"Midfielder", club:"Real Madrid",      rating:86, goals:4,  assists:8,  apps:28, img:PLAYER_IMGS["default"] },
+    { id:15, name:"Robert Lewandowski",  age:36, nat:"Poland",      pos:"Forward",    club:"FC Barcelona",     rating:88, goals:24, assists:7,  apps:33, img:PLAYER_IMGS["default"] },
+    { id:16, name:"Antoine Griezmann",   age:33, nat:"France",      pos:"Forward",    club:"Atlético Madrid",  rating:86, goals:14, assists:12, apps:35, img:PLAYER_IMGS["default"] },
+    { id:17, name:"Bernardo Silva",      age:30, nat:"Portugal",    pos:"Midfielder", club:"Manchester City",  rating:89, goals:10, assists:14, apps:36, img:PLAYER_IMGS["default"] },
+    { id:18, name:"Alisson Becker",      age:32, nat:"Brazil",      pos:"Goalkeeper", club:"Liverpool FC",     rating:91, goals:0,  assists:0,  apps:35, img:PLAYER_IMGS["default"] },
+    { id:19, name:"Bukayo Saka",         age:23, nat:"England",     pos:"Forward",    club:"Arsenal FC",       rating:87, goals:18, assists:14, apps:37, img:PLAYER_IMGS["default"] },
+    { id:20, name:"Martin Ødegaard",     age:26, nat:"Norway",      pos:"Midfielder", club:"Arsenal FC",       rating:88, goals:12, assists:10, apps:32, img:PLAYER_IMGS["default"] },
+    { id:21, name:"Dani Carvajal",       age:32, nat:"Spain",       pos:"Defender",   club:"Real Madrid",      rating:87, goals:3,  assists:5,  apps:30, img:PLAYER_IMGS["default"] },
+    { id:22, name:"William Saliba",      age:23, nat:"France",      pos:"Defender",   club:"Arsenal FC",       rating:86, goals:2,  assists:3,  apps:35, img:PLAYER_IMGS["default"] },
+    { id:23, name:"Marc-André ter Stegen",age:33,nat:"Germany",    pos:"Goalkeeper", club:"FC Barcelona",     rating:89, goals:0,  assists:0,  apps:33, img:PLAYER_IMGS["default"] },
+    { id:24, name:"Thibaut Courtois",    age:32, nat:"Belgium",     pos:"Goalkeeper", club:"Real Madrid",      rating:90, goals:0,  assists:1,  apps:30, img:PLAYER_IMGS["default"] },
+  ];
+  return {
+    results: raw.length,
+    response: raw.map(p => ({
+      player: { id:p.id, name:p.name, age:p.age, nationality:p.nat, photo:p.img },
+      statistics: [{ team:{ name:p.club }, games:{ position:p.pos, rating:String(p.rating), appearences:p.apps }, goals:{ total:p.goals, assists:p.assists } }]
+    }))
+  };
+}
+
+function transformApiResponse(data) {
+  return (data.response || []).map(item => {
+    const p  = item.player;
+    const st = item.statistics[0];
+    return {
+      id:          p.id,
+      name:        p.name,
+      age:         p.age,
+      nationality: p.nationality,
+      flag:        getFlag(p.nationality),
+      position:    st.games.position,
+      club:        st.team.name,
+      rating:      parseFloat(st.games.rating) || 80,
+      goals:       st.goals.total   ?? 0,
+      assists:     st.goals.assists ?? 0,
+      matches:     st.games.appearences ?? 0,
+      img:         p.photo || null,
+    };
+  });
+}
+
+/* ── Fetch with local storage cache ── */
+async function fetchPlayers() {
+  showState('loading');
+  $pcGrid.innerHTML = '';
+
+  try {
+    // Check local storage cache
+    const cached = localStorage.getItem(STORAGE_KEY);
+    const ts     = localStorage.getItem(STORAGE_TS);
+    const now    = Date.now();
+
+    if (cached && ts && (now - parseInt(ts)) < CACHE_TTL) {
+      console.log('[PlayerCard] Loaded from local storage cache');
+      pcAllPlayers = JSON.parse(cached);
+      renderCards(pcAllPlayers);
+      return;
+    }
+
+    // Simulated network delay (replace with real fetch in production)
+    await new Promise(resolve => setTimeout(resolve, 800));
+
+    /* === PRODUCTION fetch example ===
+    const res = await fetch('https://api-football-v1.p.rapidapi.com/v3/players?league=2&season=2025', {
+      headers: { 'X-RapidAPI-Key': 'YOUR_KEY', 'X-RapidAPI-Host': 'api-football-v1.p.rapidapi.com' }
+    });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const data = await res.json();
+    ================================== */
+    const data = buildMockApiResponse();
+
+    pcAllPlayers = transformApiResponse(data);
+
+    // Save to local storage
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(pcAllPlayers));
+      localStorage.setItem(STORAGE_TS, String(Date.now()));
+      console.log('[PlayerCard] Saved to local storage');
+    } catch(e) {
+      console.warn('[PlayerCard] Local storage write failed:', e);
+    }
+
+    renderCards(pcAllPlayers);
+
+  } catch (err) {
+    console.error('[PlayerCard] Fetch error:', err);
+    showState('error');
+  }
+}
+
+/* ── Render with flip animation ── */
+function renderCards(list) {
+  $pcGrid.innerHTML = '';
+
+  if (!list.length) {
+    showState('empty');
+    $pcCount.textContent = '';
+    $pcBanner.classList.remove('visible');
+    return;
+  }
+
+  showState('grid');
+  $pcCount.textContent = `${list.length} player${list.length !== 1 ? 's' : ''}`;
+
+  // Show top-ranked banner when filtering by rank or if top players visible
+  const hasElite = list.some(p => p.rating >= 90);
+  $pcBanner.classList.toggle('visible', hasElite && pcRankFilter !== '');
+
+  list.forEach((p, idx) => {
+    const rc       = ratingColor(p.rating);
+    const isElite  = p.rating >= 90;
+    const hasImg   = !!p.img && p.img !== PLAYER_IMGS["default"];
+
+    const wrapper = document.createElement('div');
+    wrapper.className = 'pccard-wrapper';
+    wrapper.tabIndex = 0;
+    wrapper.setAttribute('role','button');
+    wrapper.setAttribute('aria-label', `${p.name} player card. Click for details, hover to flip.`);
+    wrapper.style.cssText = `animation:fadeUp .42s ease ${idx * 0.04}s both`;
+
+    wrapper.innerHTML = `
+      <div class="pccard-inner">
+
+        <!-- FRONT FACE -->
+        <div class="pccard-front">
+          ${isElite ? `<div class="pc-diamond-badge">◆</div>` : ''}
+          <div class="pc-badge-rating">
+            <span class="r-val" style="color:${rc}">${Math.round(p.rating)}</span>
+            <span class="r-lbl">OVR</span>
+          </div>
+          <div class="pccard-photo">
+            <img src="${p.img}" alt="${p.name}" loading="lazy"
+                 onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"/>
+            <div class="pc-fb" style="display:none">
+              <span class="pc-fb-flag">${p.flag}</span>
+              <span class="pc-fb-init">${initials(p.name)}</span>
+            </div>
+          </div>
+          <span class="pc-badge-pos">${p.position}</span>
+          <div class="pccard-body">
+            <div class="pccard-name">${p.name}</div>
+            <div class="pccard-nat">
+              <span>${p.flag}</span>
+              <span>${p.nationality}</span>
+              <span style="color:var(--border);margin:0 2px">·</span>
+              <span>Age ${p.age}</span>
+            </div>
+            <div class="pccard-club">${p.club}</div>
+            <div class="pccard-stats">
+              <div class="pc-mstat">
+                <span class="pc-mstat-val">${p.goals}</span>
+                <span class="pc-mstat-key">Goals</span>
+              </div>
+              <div class="pc-mstat">
+                <span class="pc-mstat-val">${p.assists}</span>
+                <span class="pc-mstat-key">Assists</span>
+              </div>
+              <div class="pc-mstat">
+                <span class="pc-mstat-val">${p.matches}</span>
+                <span class="pc-mstat-key">Apps</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- BACK FACE -->
+        <div class="pccard-back">
+          <div class="pccard-back-name">${p.name}</div>
+          <div class="pccard-back-club">${p.club}</div>
+          <div class="pccard-back-stats">
+            <div class="pccard-back-stat">
+              <div class="pccard-back-stat-val">${p.goals}</div>
+              <div class="pccard-back-stat-key">Goals</div>
+            </div>
+            <div class="pccard-back-stat">
+              <div class="pccard-back-stat-val">${p.assists}</div>
+              <div class="pccard-back-stat-key">Assists</div>
+            </div>
+            <div class="pccard-back-stat">
+              <div class="pccard-back-stat-val">${p.matches}</div>
+              <div class="pccard-back-stat-key">Apps</div>
+            </div>
+            <div class="pccard-back-stat">
+              <div class="pccard-back-stat-val">${p.age}</div>
+              <div class="pccard-back-stat-key">Age</div>
+            </div>
+          </div>
+          <div class="pccard-back-rating" style="color:${rc}">${Math.round(p.rating)}</div>
+          <div class="pccard-back-rating-lbl">Overall Rating</div>
+          ${isElite ? `<div style="margin-top:8px;font-size:1.4rem">◆ Elite Player</div>` : ''}
+          <button class="pccard-back-detail-btn" onclick="openPcModal_byId(${p.id},event)">Full Profile</button>
+          <div class="pccard-back-hint">Click to flip back</div>
+        </div>
+
+      </div>
+    `;
+
+    // Click to flip on mobile / toggle
+    wrapper.addEventListener('click', function(e) {
+      if(e.target.classList.contains('pccard-back-detail-btn')) return;
+      this.classList.toggle('flipped');
+    });
+    wrapper.addEventListener('keydown', e => {
+      if(e.key==='Enter'||e.key===' ') { e.preventDefault(); wrapper.classList.toggle('flipped'); }
+    });
+
+    $pcGrid.appendChild(wrapper);
+  });
+}
+
+/* ── Store reference by id for modal from flip back ── */
+function openPcModal_byId(id, e) {
+  e.stopPropagation();
+  const p = pcAllPlayers.find(x => x.id === id);
+  if (p) openPcModal(p);
+}
+
+/* ── Filter + Search (real-time UI update) ── */
+function applyFilters() {
+  let filtered = pcAllPlayers;
+
+  // Position filter
+  if (pcActivePos !== 'All') {
+    filtered = filtered.filter(p => p.position === pcActivePos);
+  }
+
+  // Name / club / nationality search
+  const term = pcSearchTerm.toLowerCase();
+  if (term) {
+    filtered = filtered.filter(p =>
+      p.name.toLowerCase().includes(term)        ||
+      p.club.toLowerCase().includes(term)        ||
+      p.nationality.toLowerCase().includes(term) ||
+      p.position.toLowerCase().includes(term)
+    );
+  }
+
+  // Game / club filter
+  if (pcGameFilter) {
+    filtered = filtered.filter(p => p.club === pcGameFilter);
+  }
+
+  // Rank filter — show top-ranked players first when by rank
+  if (pcRankFilter === 'elite') {
+    filtered = filtered.filter(p => p.rating >= 90).sort((a,b) => b.rating - a.rating);
+  } else if (pcRankFilter === 'excellent') {
+    filtered = filtered.filter(p => p.rating >= 85 && p.rating < 90).sort((a,b) => b.rating - a.rating);
+  } else if (pcRankFilter === 'good') {
+    filtered = filtered.filter(p => p.rating >= 80 && p.rating < 85).sort((a,b) => b.rating - a.rating);
+  }
+
+  renderCards(filtered);
+}
+
+// Search input — real-time
+document.getElementById('pc-search').addEventListener('input', function() {
+  pcSearchTerm = this.value.trim();
+  applyFilters();
+});
+
+// Position buttons
+document.getElementById('pc-filters').addEventListener('click', function(e) {
+  const btn = e.target.closest('.pc-filter-btn');
+  if (!btn) return;
+  this.querySelectorAll('.pc-filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  pcActivePos = btn.dataset.pos;
+  applyFilters();
+});
+
+// Club/game filter
+document.getElementById('pc-game-filter').addEventListener('change', function() {
+  pcGameFilter = this.value;
+  applyFilters();
+});
+
+// Rank filter
+document.getElementById('pc-rank-filter').addEventListener('change', function() {
+  pcRankFilter = this.value;
+  applyFilters();
+});
+
+/* ── Player Card Modal ── */
+function openPcModal(p) {
+  const rc      = ratingColor(p.rating);
+  const isElite = p.rating >= 90;
+
+  document.getElementById('pc-modal').innerHTML = `
+    <button class="pc-m-close" onclick="closePcModal()" aria-label="Close">✕</button>
+    <div class="pc-m-layout">
+      <div class="pc-m-img">
+        <img src="${p.img}" alt="${p.name}" onerror="this.style.display='none'"/>
+        <div class="pc-m-fb">
+          <span class="pc-m-fb-flag">${p.flag}</span>
+          <span class="pc-m-fb-init">${initials(p.name)}</span>
+        </div>
+        <div class="pc-m-rating">
+          <span class="mr-val" style="color:${rc}">${Math.round(p.rating)}</span>
+          <span class="mr-lbl">Overall</span>
+        </div>
+        ${isElite ? `<div class="pc-m-diamond">◆<br>ELITE</div>` : ''}
+      </div>
+      <div class="pc-m-info">
+        <span class="pc-m-pos-tag">${p.position}</span>
+        <div class="pc-m-name">${p.name} ${isElite ? '◆' : ''}</div>
+        <div class="pc-m-club">${p.club}</div>
+        <div class="pc-m-div"></div>
+        <div class="pc-m-details">
+          <div class="pc-m-detail">
+            <div class="pc-m-detail-lbl">Nationality</div>
+            <div class="pc-m-detail-val">${p.flag} ${p.nationality}</div>
+          </div>
+          <div class="pc-m-detail">
+            <div class="pc-m-detail-lbl">Age</div>
+            <div class="pc-m-detail-val">${p.age} yrs</div>
+          </div>
+          <div class="pc-m-detail">
+            <div class="pc-m-detail-lbl">Position</div>
+            <div class="pc-m-detail-val">${p.position}</div>
+          </div>
+          <div class="pc-m-detail">
+            <div class="pc-m-detail-lbl">Club</div>
+            <div class="pc-m-detail-val" style="font-size:.88rem;text-transform:none;font-weight:600">${p.club}</div>
+          </div>
+        </div>
+        <div class="pc-m-stats">
+          <div class="pc-ms"><span class="pc-ms-val">${p.goals}</span><span class="pc-ms-key">Goals</span></div>
+          <div class="pc-ms"><span class="pc-ms-val">${p.assists}</span><span class="pc-ms-key">Assists</span></div>
+          <div class="pc-ms"><span class="pc-ms-val">${p.matches}</span><span class="pc-ms-key">Apps</span></div>
+          <div class="pc-ms"><span class="pc-ms-val" style="color:${rc}">${Math.round(p.rating)}</span><span class="pc-ms-key">Rating</span></div>
+        </div>
+      </div>
+    </div>`;
+
+  document.getElementById('pc-overlay').classList.add('on');
+  document.body.style.overflow = 'hidden';
+}
+
+function closePcModal() {
+  document.getElementById('pc-overlay').classList.remove('on');
+  document.body.style.overflow = '';
+}
+
+/* ── FadeUp animation ── */
+const style = document.createElement('style');
+style.textContent = `@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}`;
+document.head.appendChild(style);
+
+/* ── Boot ── */
+fetchPlayers();
+</script>
+<script src="theme.js"></script>
+
+<script>
+/* ── Auth-aware nav ── */
+const _u = JSON.parse(localStorage.getItem('cl2026_user')||'null');
+const _navAuth = document.querySelector('.nav-links');
+if (_u && _navAuth) {
+  const existing = _navAuth.querySelector('a[href="signup.html"]') || _navAuth.querySelector('a[href="login.html"]');
+  if (existing && existing.parentElement) {
+    existing.parentElement.innerHTML = `<a href="${_u.role==='admin'?'admin.html':'profile.html'}">👤 ${_u.name.split(' ')[0]}</a>`;
+  }
+}
+/* ── Scroll reveal ── */
+const _io = new IntersectionObserver(entries => {
+  entries.forEach(e => { if(e.isIntersecting){e.target.style.opacity='1';e.target.style.transform='none';_io.unobserve(e.target);} });
+}, {threshold:0.1});
+document.querySelectorAll('.pcard,.filter-card,.submit-card,.pc-card-wrapper').forEach((el,i) => {
+  el.style.opacity='0';el.style.transform='translateY(20px)';el.style.transition=`opacity .5s ${i*.04}s ease, transform .5s ${i*.04}s ease`;
+  _io.observe(el);
+});
+</script>
+</body>
+</html>

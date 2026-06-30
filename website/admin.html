@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><script>(function(){var t=localStorage.getItem('cl2026-theme')||'dark';document.documentElement.setAttribute('data-theme',t);})();</script>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Admin Panel · Champions League 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;700;800;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+:root{--bg:#f5f4f0;--surface:#fff;--border:#e2e0d9;--text:#111110;--muted:#6b6960;--blue:#1a3fa8;--gold:#d4a017;--green:#16a34a;--red:#dc2626;--purple:#7c3aed;--nav:68px;--r:8px;--rl:14px;--ease:.22s cubic-bezier(.4,0,.2,1);}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);line-height:1.6}a{text-decoration:none;color:inherit}ul{list-style:none}
+.site-header{position:fixed;top:0;left:0;right:0;z-index:999;height:var(--nav);background:rgba(245,244,240,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+.nav-inner{max-width:1400px;margin:0 auto;padding:0 24px;height:100%;display:flex;align-items:center;justify-content:space-between}
+.logo{display:flex;align-items:center;gap:10px}.logo-icon{width:34px;height:34px;background:var(--purple);border-radius:50%;display:flex;align-items:center;justify-content:center}.logo-icon svg{width:16px;height:16px;fill:#fff}
+.logo-name{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:1.1rem;text-transform:uppercase;letter-spacing:.04em}.logo-name span{color:var(--gold)}
+.nav-links{display:flex;gap:4px}.nav-links a,.nav-links button{padding:7px 15px;border-radius:6px;font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:.9rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);transition:var(--ease);border:none;cursor:pointer;background:none}.nav-links a:hover,.nav-links button:hover{background:var(--border);color:var(--text)}.nav-links a.active{background:var(--purple);color:#fff}
+.burger{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:8px}.burger span{display:block;width:22px;height:2px;background:var(--text);border-radius:2px}
+.page{padding-top:var(--nav)}
+.admin-layout{display:flex;min-height:calc(100vh - var(--nav))}
+.sidebar{width:220px;flex-shrink:0;background:var(--surface);border-right:1px solid var(--border);padding:24px 0;position:sticky;top:var(--nav);height:calc(100vh - var(--nav));overflow-y:auto}
+.sidebar-label{font-size:.68rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);padding:0 20px;margin-bottom:8px;margin-top:20px}
+.sidebar-label:first-child{margin-top:0}
+.side-link{display:flex;align-items:center;gap:10px;padding:10px 20px;font-size:.9rem;font-family:'Barlow Condensed',sans-serif;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);cursor:pointer;border:none;background:none;width:100%;transition:var(--ease);border-left:3px solid transparent}
+.side-link:hover{background:rgba(124,58,237,.05);color:var(--text)}
+.side-link.active{background:rgba(124,58,237,.08);color:var(--purple);border-left-color:var(--purple)}
+.main-area{flex:1;padding:32px;min-width:0}
+.section-title{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:1.8rem;text-transform:uppercase;margin-bottom:6px}
+.section-sub{color:var(--muted);font-size:.9rem;margin-bottom:28px}
+.tab-section{display:none}.tab-section.active{display:block}
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:16px;margin-bottom:32px}
+.stat-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--rl);padding:20px;animation:fadeIn .4s ease both}
+.stat-card:nth-child(2){animation-delay:.05s}.stat-card:nth-child(3){animation-delay:.1s}.stat-card:nth-child(4){animation-delay:.15s}.stat-card:nth-child(5){animation-delay:.2s}.stat-card:nth-child(6){animation-delay:.25s}
+@keyframes fadeIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.stat-card .icon{font-size:1.6rem;margin-bottom:8px}
+.stat-card .val{font-family:'Barlow Condensed',sans-serif;font-size:2rem;font-weight:900;line-height:1}
+.stat-card .lbl{font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-top:4px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--rl);padding:24px;margin-bottom:20px}
+.card-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;flex-wrap:wrap;gap:12px}
+.card-head h3{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:1.1rem;text-transform:uppercase}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border-radius:var(--r);font-family:'Barlow Condensed',sans-serif;font-size:.85rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;border:none;cursor:pointer;transition:var(--ease)}
+.btn-purple{background:var(--purple);color:#fff}.btn-purple:hover{background:#6d28d9;transform:translateY(-1px)}
+.btn-blue{background:var(--blue);color:#fff}.btn-blue:hover{background:#1530a0}
+.btn-red{background:transparent;color:var(--red);border:1.5px solid var(--red);padding:5px 10px;font-size:.75rem}.btn-red:hover{background:var(--red);color:#fff}
+.btn-green{background:transparent;color:var(--green);border:1.5px solid var(--green);padding:5px 10px;font-size:.75rem}.btn-green:hover{background:var(--green);color:#fff}
+.btn-gold{background:var(--gold);color:#111}.btn-gold:hover{background:#e8b520}
+.tbl{width:100%;border-collapse:collapse;font-size:.88rem}
+.tbl th{text-align:left;padding:10px 12px;font-size:.7rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);border-bottom:2px solid var(--border)}
+.tbl td{padding:11px 12px;border-bottom:1px solid var(--border);vertical-align:middle}
+.tbl tr:hover td{background:rgba(124,58,237,.03)}
+.badge{display:inline-block;padding:3px 9px;border-radius:20px;font-size:.7rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.badge-green{background:rgba(22,163,74,.12);color:var(--green)}
+.badge-red{background:rgba(220,38,38,.12);color:var(--red)}
+.badge-blue{background:rgba(26,63,168,.12);color:var(--blue)}
+.badge-gold{background:rgba(212,160,23,.12);color:#92700a}
+.badge-purple{background:rgba(124,58,237,.12);color:var(--purple)}
+.f-group{margin-bottom:14px}
+.f-group label{display:block;font-size:.72rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:5px}
+.f-group input,.f-group select,.f-group textarea{width:100%;padding:9px 12px;border:1.5px solid var(--border);border-radius:var(--r);font-family:'DM Sans',sans-serif;font-size:.9rem;background:var(--surface);color:var(--text);transition:border-color .2s;outline:none}
+.f-group input:focus,.f-group select:focus,.f-group textarea:focus{border-color:var(--purple)}
+.f-row-2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.f-row-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:2000;align-items:center;justify-content:center;backdrop-filter:blur(4px)}
+.modal-overlay.open{display:flex}
+.modal{background:var(--surface);border-radius:var(--rl);padding:28px;width:100%;max-width:520px;max-height:90vh;overflow-y:auto;box-shadow:0 20px 60px rgba(0,0,0,.3);animation:fadeIn .25s ease}
+.modal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;padding-bottom:14px;border-bottom:1px solid var(--border)}
+.modal-head h3{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:1.2rem;text-transform:uppercase}
+.modal-close{background:none;border:none;cursor:pointer;font-size:1.4rem;color:var(--muted);padding:0 4px}
+.modal-close:hover{color:var(--text)}
+.f-status{padding:10px 14px;border-radius:var(--r);font-size:.88rem;margin-top:12px;display:none}
+.f-status.ok{display:block;background:#f0fdf4;color:#15803d;border:1px solid #86efac}
+.f-status.fail{display:block;background:#fef2f2;color:#b91c1c;border:1px solid #fca5a5}
+.search-bar{padding:8px 14px;border:1.5px solid var(--border);border-radius:var(--r);font-family:'DM Sans',sans-serif;font-size:.9rem;background:var(--surface);color:var(--text);outline:none;min-width:200px}
+.search-bar:focus{border-color:var(--purple)}
+.empty-state{text-align:center;padding:40px;color:var(--muted)}
+.action-btns{display:flex;gap:6px}
+@media(max-width:900px){.sidebar{display:none}.admin-layout{flex-direction:column}}
+@media(max-width:700px){.burger{display:flex}.nav-links{display:none;position:fixed;top:var(--nav);left:0;right:0;background:var(--surface);border-bottom:1px solid var(--border);flex-direction:column;padding:14px 20px 20px}.nav-links.open{display:flex}}
+</style>
+<link rel="stylesheet" href="theme.css"/>
+</head>
+<body>
+<header class="site-header">
+  <div class="nav-inner">
+    <a href="index.html" class="logo"><div class="logo-icon"><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.6L22 9.6l-5 4.8 1.2 6.8L12 18l-6.2 3.2L7 14.4 2 9.6l7.1-1L12 2z"/></svg></div><span class="logo-name">CL <span>2026</span> <span style="color:var(--purple);font-size:.8em">ADMIN</span></span></a>
+    <button class="burger" id="burger"><span></span><span></span><span></span></button>
+    <ul class="nav-links" id="nav">
+      <li><a href="index.html">← Site</a></li>
+      <li><a href="admin.html" class="active">Dashboard</a></li>
+      <li><a href="profile.html">Profile</a></li>
+      <li><button onclick="logout()">Logout</button></li>
+    </ul>
+  </div>
+</header>
+
+<div class="page">
+  <div class="admin-layout">
+    <aside class="sidebar">
+      <div class="sidebar-label">Overview</div>
+      <button class="side-link active" onclick="showTab('dashboard',this)">📊 Dashboard</button>
+      <div class="sidebar-label">Manage</div>
+      <button class="side-link" onclick="showTab('users',this)">👥 Users</button>
+      <button class="side-link" onclick="showTab('players',this)">🎮 Players</button>
+      <button class="side-link" onclick="showTab('tournaments',this)">🏆 Tournaments</button>
+      <button class="side-link" onclick="showTab('registrations',this)">📋 Registrations</button>
+      <button class="side-link" onclick="showTab('contacts',this)">✉️ Messages</button>
+      <button class="side-link" onclick="showTab('leaderboard',this)">🥇 Leaderboard</button>
+      <button class="side-link" onclick="showTab('payments',this)">💳 Payments</button>
+    </aside>
+
+    <main class="main-area">
+
+      <!-- DASHBOARD -->
+      <div class="tab-section active" id="tab-dashboard">
+        <div class="section-title">Admin Dashboard</div>
+        <div class="section-sub">Full overview of the Champions League 2026 platform.</div>
+        <div class="stats-grid" id="statsGrid">
+          <div class="stat-card"><div class="icon">👥</div><div class="val" id="s-users">—</div><div class="lbl">Users</div></div>
+          <div class="stat-card"><div class="icon">🏆</div><div class="val" id="s-tournaments">—</div><div class="lbl">Tournaments</div></div>
+          <div class="stat-card"><div class="icon">📋</div><div class="val" id="s-registrations">—</div><div class="lbl">Registrations</div></div>
+          <div class="stat-card"><div class="icon">🎮</div><div class="val" id="s-players">—</div><div class="lbl">Players</div></div>
+          <div class="stat-card"><div class="icon">✉️</div><div class="val" id="s-contacts">—</div><div class="lbl">Messages</div></div>
+          <div class="stat-card"><div class="icon">🔴</div><div class="val" id="s-unread">—</div><div class="lbl">Unread Msgs</div></div>
+        </div>
+        <div class="card">
+          <div class="card-head"><h3>Recent Registrations</h3></div>
+          <div id="recentRegs"><div class="empty-state">Loading…</div></div>
+        </div>
+      </div>
+
+      <!-- USERS -->
+      <div class="tab-section" id="tab-users">
+        <div class="section-title">User Management</div>
+        <div class="section-sub">Create, edit and delete user accounts.</div>
+        <div class="card">
+          <div class="card-head">
+            <h3>All Users</h3>
+            <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+              <input class="search-bar" id="userSearch" placeholder="Search users…" oninput="filterTable('userTbl',this.value)"/>
+              <button class="btn btn-purple" onclick="openModal('userModal')">+ Add User</button>
+            </div>
+          </div>
+          <div style="overflow-x:auto"><table class="tbl" id="userTbl">
+            <thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Country</th><th>Joined</th><th>Actions</th></tr></thead>
+            <tbody id="userBody"><tr><td colspan="6" class="empty-state">Loading…</td></tr></tbody>
+          </table></div>
+        </div>
+      </div>
+
+      <!-- PLAYERS -->
+      <div class="tab-section" id="tab-players">
+        <div class="section-title">Player Management</div>
+        <div class="section-sub">Manage featured players shown on the players page.</div>
+        <div class="card">
+          <div class="card-head">
+            <h3>All Players</h3>
+            <button class="btn btn-purple" onclick="openModal('playerModal')">+ Add Player</button>
+          </div>
+          <div style="overflow-x:auto"><table class="tbl" id="playerTbl">
+            <thead><tr><th>Name</th><th>Game</th><th>Team</th><th>Country</th><th>Score</th><th>Actions</th></tr></thead>
+            <tbody id="playerBody"><tr><td colspan="6" class="empty-state">Loading…</td></tr></tbody>
+          </table></div>
+        </div>
+      </div>
+
+      <!-- TOURNAMENTS -->
+      <div class="tab-section" id="tab-tournaments">
+        <div class="section-title">Tournament Management</div>
+        <div class="section-sub">Full CRUD for all tournaments.</div>
+        <div class="card">
+          <div class="card-head">
+            <h3>All Tournaments</h3>
+            <button class="btn btn-purple" onclick="openModal('tourneyModal')">+ New Tournament</button>
+          </div>
+          <div style="overflow-x:auto"><table class="tbl" id="tourneyTbl">
+            <thead><tr><th>Title</th><th>Game</th><th>Location</th><th>Date</th><th>Status</th><th>Registered</th><th>Actions</th></tr></thead>
+            <tbody id="tourneyBody"><tr><td colspan="7" class="empty-state">Loading…</td></tr></tbody>
+          </table></div>
+        </div>
+      </div>
+
+      <!-- REGISTRATIONS -->
+      <div class="tab-section" id="tab-registrations">
+        <div class="section-title">Registrations</div>
+        <div class="section-sub">View and manage all tournament registrations.</div>
+        <div class="card">
+          <div class="card-head"><h3>All Registrations</h3></div>
+          <div style="overflow-x:auto"><table class="tbl" id="regTbl">
+            <thead><tr><th>Player</th><th>Team</th><th>Tournament</th><th>Payment</th><th>Status</th><th>Date</th><th>Actions</th></tr></thead>
+            <tbody id="regBody"><tr><td colspan="7" class="empty-state">Loading…</td></tr></tbody>
+          </table></div>
+        </div>
+      </div>
+
+      <!-- CONTACTS -->
+      <div class="tab-section" id="tab-contacts">
+        <div class="section-title">Contact Messages</div>
+        <div class="section-sub">Messages submitted through the contact form.</div>
+        <div class="card">
+          <div class="card-head"><h3>All Messages</h3></div>
+          <div style="overflow-x:auto"><table class="tbl" id="contactTbl">
+            <thead><tr><th>Name</th><th>Email</th><th>Subject</th><th>Message</th><th>Date</th><th>Read</th><th>Actions</th></tr></thead>
+            <tbody id="contactBody"><tr><td colspan="7" class="empty-state">Loading…</td></tr></tbody>
+          </table></div>
+        </div>
+      </div>
+
+      <!-- LEADERBOARD -->
+      <div class="tab-section" id="tab-leaderboard">
+        <div class="section-title">Leaderboard</div>
+        <div class="section-sub">Manage leaderboard rankings and scores.</div>
+        <div class="card">
+          <div class="card-head">
+            <h3>Rankings</h3>
+            <button class="btn btn-purple" onclick="openModal('lbModal')">+ Add Entry</button>
+          </div>
+          <div style="overflow-x:auto"><table class="tbl" id="lbTbl">
+            <thead><tr><th>Rank</th><th>Name</th><th>Score</th><th>Game</th><th>Actions</th></tr></thead>
+            <tbody id="lbBody"><tr><td colspan="5" class="empty-state">Loading…</td></tr></tbody>
+          </table></div>
+        </div>
+      </div>
+
+      <!-- PAYMENTS -->
+      <div class="tab-section" id="tab-payments">
+        <div class="section-title">Payments</div>
+        <div class="section-sub">View all payment transactions.</div>
+        <div class="card">
+          <div class="card-head"><h3>All Payments</h3></div>
+          <div style="overflow-x:auto"><table class="tbl" id="payTbl">
+            <thead><tr><th>Tournament</th><th>Method</th><th>Tx ID</th><th>Amount</th><th>Status</th><th>Date</th></tr></thead>
+            <tbody id="payBody"><tr><td colspan="6" class="empty-state">Loading…</td></tr></tbody>
+          </table></div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+</div>
+
+<!-- ═══ MODALS ═══ -->
+<!-- User Modal -->
+<div class="modal-overlay" id="userModal">
+  <div class="modal">
+    <div class="modal-head"><h3 id="userModalTitle">Add User</h3><button class="modal-close" onclick="closeModal('userModal')">×</button></div>
+    <input type="hidden" id="uId"/>
+    <div class="f-row-2"><div class="f-group"><label>Name</label><input id="uName" placeholder="Full name"/></div><div class="f-group"><label>Email</label><input id="uEmail" type="email" placeholder="email@example.com"/></div></div>
+    <div class="f-row-2"><div class="f-group"><label>Password</label><input id="uPass" type="password" placeholder="Leave blank to keep"/></div><div class="f-group"><label>Role</label><select id="uRole"><option value="user">User</option><option value="admin">Admin</option></select></div></div>
+    <div class="f-row-2"><div class="f-group"><label>Country</label><input id="uCountry" placeholder="Country"/></div><div class="f-group"><label>Age</label><input id="uAge" type="number" placeholder="Age"/></div></div>
+    <button class="btn btn-purple btn-full" onclick="saveUser()" style="width:100%;justify-content:center;margin-top:4px">Save User</button>
+    <div class="f-status" id="userStatus"></div>
+  </div>
+</div>
+
+<!-- Player Modal -->
+<div class="modal-overlay" id="playerModal">
+  <div class="modal">
+    <div class="modal-head"><h3 id="playerModalTitle">Add Player</h3><button class="modal-close" onclick="closeModal('playerModal')">×</button></div>
+    <input type="hidden" id="pId"/>
+    <div class="f-row-2"><div class="f-group"><label>Name</label><input id="pName" placeholder="Player name"/></div><div class="f-group"><label>Game</label><input id="pGame" placeholder="e.g. Valorant"/></div></div>
+    <div class="f-row-2"><div class="f-group"><label>Team</label><input id="pTeam" placeholder="Team name"/></div><div class="f-group"><label>Country</label><input id="pCountry" placeholder="Country"/></div></div>
+    <div class="f-row-2"><div class="f-group"><label>Position</label><input id="pPosition" placeholder="e.g. AWPer"/></div><div class="f-group"><label>Score</label><input id="pScore" type="number" placeholder="Score" min="0"/></div></div>
+    <button class="btn btn-purple" onclick="savePlayer()" style="width:100%;justify-content:center;margin-top:4px">Save Player</button>
+    <div class="f-status" id="playerStatus"></div>
+  </div>
+</div>
+
+<!-- Tournament Modal -->
+<div class="modal-overlay" id="tourneyModal">
+  <div class="modal">
+    <div class="modal-head"><h3 id="tourneyModalTitle">New Tournament</h3><button class="modal-close" onclick="closeModal('tourneyModal')">×</button></div>
+    <input type="hidden" id="tId"/>
+    <div class="f-group"><label>Title</label><input id="tTitle" placeholder="Tournament title"/></div>
+    <div class="f-row-2"><div class="f-group"><label>Game</label><input id="tGame" placeholder="e.g. Valorant"/></div><div class="f-group"><label>Location</label><input id="tLocation" placeholder="City, Country"/></div></div>
+    <div class="f-row-2"><div class="f-group"><label>Date</label><input id="tDate" type="date"/></div><div class="f-group"><label>Status</label><select id="tStatus"><option value="upcoming">Upcoming</option><option value="live">Live</option><option value="completed">Completed</option></select></div></div>
+    <div class="f-row-2"><div class="f-group"><label>Prize</label><input id="tPrize" placeholder="e.g. $500,000"/></div><div class="f-group"><label>Slots</label><input id="tSlots" type="number" placeholder="32" min="1"/></div></div>
+    <button class="btn btn-purple" onclick="saveTourney()" style="width:100%;justify-content:center;margin-top:4px">Save Tournament</button>
+    <div class="f-status" id="tourneyStatus"></div>
+  </div>
+</div>
+
+<!-- Leaderboard Modal -->
+<div class="modal-overlay" id="lbModal">
+  <div class="modal">
+    <div class="modal-head"><h3>Add Leaderboard Entry</h3><button class="modal-close" onclick="closeModal('lbModal')">×</button></div>
+    <input type="hidden" id="lbId"/>
+    <div class="f-row-2"><div class="f-group"><label>Name</label><input id="lbName" placeholder="Player name"/></div><div class="f-group"><label>Score</label><input id="lbScore" type="number" placeholder="Score" min="0"/></div></div>
+    <div class="f-group"><label>Game</label><input id="lbGame" placeholder="e.g. Valorant"/></div>
+    <button class="btn btn-purple" onclick="saveLb()" style="width:100%;justify-content:center;margin-top:4px">Save Entry</button>
+    <div class="f-status" id="lbStatus"></div>
+  </div>
+</div>
+
+<footer style="background:#111110;color:rgba(255,255,255,.45);text-align:center;padding:20px;font-size:.82rem">
+  © 2026 <strong style="color:#fff">Champions League 2026</strong> — Admin Panel
+</footer>
+
+<script>
+const API='http://localhost:3000';
+const token=localStorage.getItem('cl2026_token');
+const currentUser=JSON.parse(localStorage.getItem('cl2026_user')||'null');
+
+/* ── Auth guard ── */
+if(!token||!currentUser||currentUser.role!=='admin'){
+  alert('Admin access required. Please log in with an admin account.');
+  window.location.href='login.html';
+}
+
+document.getElementById('burger').addEventListener('click',()=>document.getElementById('nav').classList.toggle('open'));
+function logout(){localStorage.removeItem('cl2026_token');localStorage.removeItem('cl2026_user');window.location.href='login.html';}
+
+/* ── Tab navigation ── */
+function showTab(id,btn){
+  document.querySelectorAll('.tab-section').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.side-link').forEach(l=>l.classList.remove('active'));
+  document.getElementById('tab-'+id).classList.add('active');
+  if(btn) btn.classList.add('active');
+  loaders[id]&&loaders[id]();
+}
+
+/* ── Modal helpers ── */
+function openModal(id){document.getElementById(id).classList.add('open');}
+function closeModal(id){document.getElementById(id).classList.remove('open');}
+document.querySelectorAll('.modal-overlay').forEach(o=>o.addEventListener('click',e=>{if(e.target===o)o.classList.remove('open');}));
+
+/* ── Generic fetch ── */
+async function req(method,path,body){
+  const opts={method,headers:{'Authorization':'Bearer '+token}};
+  if(body){opts.headers['Content-Type']='application/json';opts.body=JSON.stringify(body);}
+  const r=await fetch(API+path,opts);
+  return r.json();
+}
+
+function setModalStatus(id,msg,type){const el=document.getElementById(id);el.textContent=msg;el.className='f-status '+type;setTimeout(()=>el.className='f-status',3000);}
+
+/* ── Filter table ── */
+function filterTable(tblId,q){
+  const rows=document.querySelectorAll('#'+tblId+' tbody tr');
+  q=q.toLowerCase();
+  rows.forEach(r=>{r.style.display=r.textContent.toLowerCase().includes(q)?'':'none';});
+}
+
+function badge(text,cls){return `<span class="badge badge-${cls}">${text}</span>`;}
+function actions(editFn,deleteFn){return `<div class="action-btns"><button class="btn btn-green" onclick="${editFn}">✏️ Edit</button><button class="btn btn-red" onclick="${deleteFn}">✕ Del</button></div>`;}
+function fmtDate(d){return d?new Date(d).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}):'—';}
+
+/* ══════════════════════════════════════
+   DASHBOARD
+══════════════════════════════════════ */
+async function loadDashboard(){
+  const stats=await req('GET','/api/admin/stats');
+  document.getElementById('s-users').textContent=stats.users||0;
+  document.getElementById('s-tournaments').textContent=stats.tournaments||0;
+  document.getElementById('s-registrations').textContent=stats.registrations||0;
+  document.getElementById('s-players').textContent=stats.players||0;
+  document.getElementById('s-contacts').textContent=stats.contacts||0;
+  document.getElementById('s-unread').textContent=stats.unread||0;
+  const regs=await req('GET','/api/registrations');
+  const area=document.getElementById('recentRegs');
+  if(!regs.length){area.innerHTML='<div class="empty-state">No registrations yet.</div>';return;}
+  area.innerHTML=`<div style="overflow-x:auto"><table class="tbl"><thead><tr><th>Player</th><th>Team</th><th>Tournament</th><th>Date</th></tr></thead><tbody>
+    ${regs.slice(-5).reverse().map(r=>`<tr><td>${r.playerName||'—'}</td><td>${r.teamName||'—'}</td><td>${r.tournamentTitle||'—'}</td><td>${fmtDate(r.registeredAt)}</td></tr>`).join('')}
+  </tbody></table></div>`;
+}
+
+/* ══════════════════════════════════════
+   USERS CRUD
+══════════════════════════════════════ */
+async function loadUsers(){
+  const users=await req('GET','/api/users');
+  const body=document.getElementById('userBody');
+  if(!users.length){body.innerHTML='<tr><td colspan="6" class="empty-state">No users found.</td></tr>';return;}
+  body.innerHTML=users.map(u=>`<tr>
+    <td><strong>${u.name}</strong></td><td>${u.email}</td>
+    <td>${badge(u.role,u.role==='admin'?'purple':'blue')}</td>
+    <td>${u.country||'—'}</td><td>${fmtDate(u.createdAt)}</td>
+    <td>${actions(`editUser('${u.id}')`,`deleteUser('${u.id}')`)}</td>
+  </tr>`).join('');
+}
+async function saveUser(){
+  const id=document.getElementById('uId').value;
+  const body={name:document.getElementById('uName').value,email:document.getElementById('uEmail').value,role:document.getElementById('uRole').value,country:document.getElementById('uCountry').value,age:document.getElementById('uAge').value};
+  const pass=document.getElementById('uPass').value; if(pass) body.password=pass;
+  try{
+    if(id) await req('PUT','/api/users/'+id,body);
+    else await req('POST','/api/auth/signup',{...body,password:pass||'Temp123!'});
+    setModalStatus('userStatus','✅ Saved!','ok');
+    closeModal('userModal'); loadUsers();
+  }catch{setModalStatus('userStatus','❌ Error','fail');}
+}
+function editUser(id){
+  const row=document.querySelector(`button[onclick="editUser('${id}')"]`).closest('tr');
+  const cells=row.querySelectorAll('td');
+  document.getElementById('uId').value=id;
+  document.getElementById('uName').value=cells[0].textContent.trim();
+  document.getElementById('uEmail').value=cells[1].textContent.trim();
+  document.getElementById('uRole').value=cells[2].textContent.trim();
+  document.getElementById('uCountry').value=cells[3].textContent.trim()==='—'?'':cells[3].textContent.trim();
+  document.getElementById('uPass').value='';
+  document.getElementById('userModalTitle').textContent='Edit User';
+  openModal('userModal');
+}
+async function deleteUser(id){
+  if(!confirm('Delete this user?'))return;
+  await req('DELETE','/api/users/'+id);
+  loadUsers();
+}
+
+/* ══════════════════════════════════════
+   PLAYERS CRUD
+══════════════════════════════════════ */
+async function loadPlayers(){
+  const players=await req('GET','/players');
+  const body=document.getElementById('playerBody');
+  if(!players.length){body.innerHTML='<tr><td colspan="6" class="empty-state">No players.</td></tr>';return;}
+  body.innerHTML=players.map(p=>`<tr>
+    <td><strong>${p.name}</strong></td><td>${p.game}</td><td>${p.team}</td><td>${p.country}</td>
+    <td>${badge(p.score,'gold')}</td>
+    <td>${actions(`editPlayer('${p.id}')`,`deletePlayer('${p.id}')`)}</td>
+  </tr>`).join('');
+}
+async function savePlayer(){
+  const id=document.getElementById('pId').value;
+  const body={name:document.getElementById('pName').value,game:document.getElementById('pGame').value,team:document.getElementById('pTeam').value,country:document.getElementById('pCountry').value,position:document.getElementById('pPosition').value,score:Number(document.getElementById('pScore').value)||0};
+  if(id) await req('PUT','/players/'+id,body); else await req('POST','/players',body);
+  setModalStatus('playerStatus','✅ Saved!','ok'); closeModal('playerModal'); loadPlayers();
+}
+function editPlayer(id){
+  req('GET','/players/'+id).then(p=>{
+    document.getElementById('pId').value=p.id||id;
+    document.getElementById('pName').value=p.name||'';
+    document.getElementById('pGame').value=p.game||'';
+    document.getElementById('pTeam').value=p.team||'';
+    document.getElementById('pCountry').value=p.country||'';
+    document.getElementById('pPosition').value=p.position||'';
+    document.getElementById('pScore').value=p.score||0;
+    document.getElementById('playerModalTitle').textContent='Edit Player';
+    openModal('playerModal');
+  });
+}
+async function deletePlayer(id){if(!confirm('Delete?'))return; await req('DELETE','/players/'+id); loadPlayers();}
+
+/* ══════════════════════════════════════
+   TOURNAMENTS CRUD
+══════════════════════════════════════ */
+async function loadTournaments(){
+  const ts=await req('GET','/tournaments');
+  const body=document.getElementById('tourneyBody');
+  if(!ts.length){body.innerHTML='<tr><td colspan="7" class="empty-state">No tournaments.</td></tr>';return;}
+  body.innerHTML=ts.map(t=>`<tr>
+    <td><strong>${t.title}</strong></td><td>${t.game}</td><td>${t.location}</td><td>${t.date||'—'}</td>
+    <td>${badge(t.status,t.status==='live'?'green':t.status==='completed'?'gold':'blue')}</td>
+    <td>${t.registered||0}/${t.slots||'∞'}</td>
+    <td>${actions(`editTourney('${t.id}')`,`deleteTourney('${t.id}')`)}</td>
+  </tr>`).join('');
+}
+async function saveTourney(){
+  const id=document.getElementById('tId').value;
+  const body={title:document.getElementById('tTitle').value,game:document.getElementById('tGame').value,location:document.getElementById('tLocation').value,date:document.getElementById('tDate').value,status:document.getElementById('tStatus').value,prize:document.getElementById('tPrize').value,slots:Number(document.getElementById('tSlots').value)||32};
+  if(id) await req('PUT','/tournaments/'+id,body); else await req('POST','/tournaments',body);
+  setModalStatus('tourneyStatus','✅ Saved!','ok'); closeModal('tourneyModal'); loadTournaments();
+}
+function editTourney(id){
+  req('GET','/tournaments/'+id).then(t=>{
+    document.getElementById('tId').value=t.id;
+    document.getElementById('tTitle').value=t.title||'';
+    document.getElementById('tGame').value=t.game||'';
+    document.getElementById('tLocation').value=t.location||'';
+    document.getElementById('tDate').value=t.date||'';
+    document.getElementById('tStatus').value=t.status||'upcoming';
+    document.getElementById('tPrize').value=t.prize||'';
+    document.getElementById('tSlots').value=t.slots||32;
+    document.getElementById('tourneyModalTitle').textContent='Edit Tournament';
+    openModal('tourneyModal');
+  });
+}
+async function deleteTourney(id){if(!confirm('Delete this tournament?'))return; await req('DELETE','/tournaments/'+id); loadTournaments();}
+
+/* ══════════════════════════════════════
+   REGISTRATIONS
+══════════════════════════════════════ */
+async function loadRegistrations(){
+  const regs=await req('GET','/api/registrations');
+  const body=document.getElementById('regBody');
+  if(!regs.length){body.innerHTML='<tr><td colspan="7" class="empty-state">No registrations.</td></tr>';return;}
+  body.innerHTML=regs.map(r=>`<tr>
+    <td><strong>${r.playerName||'—'}</strong></td><td>${r.teamName||'—'}</td><td>${r.tournamentTitle||'—'}</td>
+    <td>${badge(r.paymentStatus||'pending',r.paymentStatus==='paid'?'green':'gold')}</td>
+    <td>${badge(r.status||'registered','blue')}</td>
+    <td>${fmtDate(r.registeredAt)}</td>
+    <td><button class="btn btn-red" onclick="deleteReg('${r.id}')">✕ Del</button></td>
+  </tr>`).join('');
+}
+async function deleteReg(id){if(!confirm('Delete this registration?'))return; await req('DELETE','/api/registrations/'+id); loadRegistrations();}
+
+/* ══════════════════════════════════════
+   CONTACTS CRUD
+══════════════════════════════════════ */
+async function loadContacts(){
+  const msgs=await req('GET','/api/contact');
+  const body=document.getElementById('contactBody');
+  if(!msgs.length){body.innerHTML='<tr><td colspan="7" class="empty-state">No messages.</td></tr>';return;}
+  body.innerHTML=msgs.map(m=>`<tr>
+    <td><strong>${m.name}</strong></td><td>${m.email}</td><td>${m.subject}</td>
+    <td style="max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="${m.message}">${m.message}</td>
+    <td>${fmtDate(m.createdAt)}</td>
+    <td>${m.read?badge('Read','green'):badge('Unread','red')}</td>
+    <td><div class="action-btns">
+      ${!m.read?`<button class="btn btn-green" onclick="markRead('${m.id}')">✓ Read</button>`:''}
+      <button class="btn btn-red" onclick="deleteContact('${m.id}')">✕</button>
+    </div></td>
+  </tr>`).join('');
+}
+async function markRead(id){await req('PUT','/api/contact/'+id,{read:true}); loadContacts(); loadDashboard();}
+async function deleteContact(id){if(!confirm('Delete?'))return; await req('DELETE','/api/contact/'+id); loadContacts();}
+
+/* ══════════════════════════════════════
+   LEADERBOARD CRUD
+══════════════════════════════════════ */
+async function loadLeaderboard(){
+  const entries=await req('GET','/leaderboard');
+  const body=document.getElementById('lbBody');
+  if(!entries.length){body.innerHTML='<tr><td colspan="5" class="empty-state">No entries.</td></tr>';return;}
+  body.innerHTML=entries.map(e=>`<tr>
+    <td>${e.rank}</td><td><strong>${e.name}</strong></td>
+    <td>${badge(e.score,'gold')}</td><td>${e.game}</td>
+    <td><button class="btn btn-red" onclick="deleteLb('${e.id}')">✕ Del</button></td>
+  </tr>`).join('');
+}
+async function saveLb(){
+  const id=document.getElementById('lbId').value;
+  const body={name:document.getElementById('lbName').value,score:Number(document.getElementById('lbScore').value)||0,game:document.getElementById('lbGame').value};
+  if(id) await req('PUT','/leaderboard/'+id,body); else await req('POST','/leaderboard',body);
+  setModalStatus('lbStatus','✅ Saved!','ok'); closeModal('lbModal'); loadLeaderboard();
+}
+async function deleteLb(id){if(!confirm('Delete?'))return; await req('DELETE','/leaderboard/'+id); loadLeaderboard();}
+
+/* ══════════════════════════════════════
+   PAYMENTS
+══════════════════════════════════════ */
+async function loadPayments(){
+  const pays=await req('GET','/api/payments');
+  const body=document.getElementById('payBody');
+  if(!pays.length){body.innerHTML='<tr><td colspan="6" class="empty-state">No payments recorded.</td></tr>';return;}
+  body.innerHTML=pays.map(p=>`<tr>
+    <td>${p.tournamentId||'—'}</td><td>${p.method||'—'}</td>
+    <td style="font-family:monospace;font-size:.8rem">${p.txId||'—'}</td>
+    <td>${p.amount||'—'}</td>
+    <td>${badge(p.status||'pending',p.status==='confirmed'?'green':'gold')}</td>
+    <td>${fmtDate(p.createdAt)}</td>
+  </tr>`).join('');
+}
+
+/* ── Loader map ── */
+const loaders={dashboard:loadDashboard,users:loadUsers,players:loadPlayers,tournaments:loadTournaments,registrations:loadRegistrations,contacts:loadContacts,leaderboard:loadLeaderboard,payments:loadPayments};
+
+/* ── Init ── */
+loadDashboard();
+</script>
+<script src="theme.js"></script>
+</body>
+</html>

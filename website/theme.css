@@ -1,0 +1,313 @@
+/* ============================================================
+   Champions League 2026 — Dark / Light Mode Theme
+   Applied via [data-theme] on <html>
+   ============================================================ */
+
+/* ── Light Mode (default) ── */
+:root,
+[data-theme="light"] {
+  --bg: #f5f4f0;
+  --surface: #fff;
+  --surface2: #f0eeea;
+  --border: #e2e0d9;
+  --text: #111110;
+  --muted: #6b6960;
+  --blue: #1a3fa8;
+  --gold: #d4a017;
+  --nav-bg: rgba(245, 244, 240, 0.94);
+  --nav-border: #e2e0d9;
+  --nav-text: #6b6960;
+  --card-shadow: 0 2px 12px rgba(0,0,0,0.07);
+  --input-bg: #fff;
+  --input-border: #e2e0d9;
+  --input-text: #111110;
+  --footer-bg: #111110;
+  --table-stripe: rgba(0,0,0,0.018);
+  --table-hover: rgba(26,63,168,0.05);
+  --final-bg: #fffbe6;
+  --toggle-color: #111110;
+}
+
+/* ── Dark Mode ── */
+[data-theme="dark"] {
+  --bg: #0d1117;
+  --surface: #161b22;
+  --surface2: #1c2128;
+  --border: #30363d;
+  --text: #e6edf3;
+  --muted: #8b949e;
+  --blue: #4d8ef0;
+  --gold: #e3b341;
+  --nav-bg: rgba(13, 17, 23, 0.94);
+  --nav-border: #30363d;
+  --nav-text: #8b949e;
+  --card-shadow: 0 2px 12px rgba(0,0,0,0.4);
+  --input-bg: #1c2128;
+  --input-border: #30363d;
+  --input-text: #e6edf3;
+  --footer-bg: #010409;
+  --table-stripe: rgba(255,255,255,0.025);
+  --table-hover: rgba(77,142,240,0.08);
+  --final-bg: #2d2608;
+  --toggle-color: #e6edf3;
+}
+
+/* ── Dark mode body/background ── */
+[data-theme="dark"] body {
+  background: var(--bg);
+  color: var(--text);
+}
+
+/* ── Nav adjustments ── */
+[data-theme="dark"] .site-header {
+  background: var(--nav-bg);
+  border-bottom-color: var(--nav-border);
+}
+
+[data-theme="dark"] .nav-links a {
+  color: var(--nav-text);
+}
+
+[data-theme="dark"] .nav-links a:hover {
+  background: var(--surface2);
+  color: var(--text);
+}
+
+[data-theme="dark"] .burger span {
+  background: var(--text);
+}
+
+[data-theme="dark"] .nav-links {
+  background: var(--surface);
+}
+
+/* ── Cards & Surfaces ── */
+[data-theme="dark"] .acard,
+[data-theme="dark"] .pcard,
+[data-theme="dark"] .submit-card,
+[data-theme="dark"] .tbl-wrap,
+[data-theme="dark"] .contact-card,
+[data-theme="dark"] .c-card,
+[data-theme="dark"] .filter-card {
+  background: var(--surface);
+  border-color: var(--border);
+}
+
+[data-theme="dark"] .acard-icon {
+  background: rgba(77,142,240,0.12);
+}
+
+/* ── Tables ── */
+[data-theme="dark"] tbody tr {
+  border-bottom-color: var(--border);
+}
+
+[data-theme="dark"] tbody tr:nth-child(even) {
+  background: var(--table-stripe);
+}
+
+[data-theme="dark"] tbody tr:hover {
+  background: var(--table-hover);
+}
+
+[data-theme="dark"] tbody tr.final-row {
+  background: var(--final-bg) !important;
+}
+
+[data-theme="dark"] td {
+  color: var(--text);
+}
+
+/* ── Tabs ── */
+[data-theme="dark"] .tab {
+  background: var(--surface);
+  border-color: var(--border);
+  color: var(--muted);
+}
+
+[data-theme="dark"] .tab:hover {
+  background: var(--surface2);
+  color: var(--text);
+}
+
+/* ── Footer ── */
+[data-theme="dark"] .site-footer {
+  background: var(--footer-bg);
+}
+
+/* ── Forms / Inputs ── */
+[data-theme="dark"] input,
+[data-theme="dark"] textarea,
+[data-theme="dark"] select {
+  background: var(--input-bg) !important;
+  border-color: var(--input-border) !important;
+  color: var(--input-text) !important;
+}
+
+[data-theme="dark"] input::placeholder,
+[data-theme="dark"] textarea::placeholder {
+  color: var(--muted) !important;
+}
+
+[data-theme="dark"] .form-group label,
+[data-theme="dark"] .f-group label {
+  color: var(--muted);
+}
+
+/* ── Schedule page specifics ── */
+[data-theme="dark"] .score {
+  color: var(--blue);
+}
+
+[data-theme="dark"] .badge.played {
+  background: rgba(0,200,100,0.15);
+  color: #4dde96;
+}
+
+[data-theme="dark"] .badge.upcoming {
+  background: rgba(77,142,240,0.15);
+  color: var(--blue);
+}
+
+[data-theme="dark"] .badge.final {
+  background: rgba(227,179,65,0.15);
+  color: var(--gold);
+  border-color: rgba(227,179,65,0.3);
+}
+
+/* ── Section labels ── */
+[data-theme="dark"] .sec-label {
+  color: var(--blue);
+}
+
+/* ── Contact page map ── */
+[data-theme="dark"] .leaflet-container {
+  filter: invert(0.85) hue-rotate(180deg);
+}
+
+/* ── Player cards ── */
+[data-theme="dark"] .pcard {
+  background: var(--surface);
+  border-color: var(--border);
+}
+
+[data-theme="dark"] .pcard-body {
+  background: var(--surface);
+}
+
+/* ── Leaderboard rows ── */
+[data-theme="dark"] .lb-row {
+  background: var(--surface);
+  border-color: var(--border);
+}
+
+[data-theme="dark"] .lb-row:hover {
+  background: var(--surface2);
+}
+
+/* ── Countdown bar ── */
+[data-theme="dark"] .cd-wrap {
+  background: #0d2665;
+}
+
+/* ── THEME TOGGLE BUTTON ── */
+#theme-toggle {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: transparent;
+  border: 1.5px solid var(--border);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--toggle-color);
+  transition: background 0.2s, border-color 0.2s, transform 0.2s;
+  flex-shrink: 0;
+  margin-right: 6px;
+  padding: 0;
+}
+
+#theme-toggle:hover {
+  background: var(--surface2, rgba(0,0,0,0.06));
+  border-color: var(--blue);
+  transform: scale(1.08);
+}
+
+#theme-toggle svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* On pages with dark nav (login/signup), override toggle colors */
+.dark-nav #theme-toggle {
+  border-color: rgba(255,255,255,0.2);
+  color: rgba(255,255,255,0.75);
+}
+
+.dark-nav #theme-toggle:hover {
+  background: rgba(255,255,255,0.1);
+  border-color: rgba(255,255,255,0.5);
+  color: #fff;
+}
+
+/* ── Smooth transitions on theme switch ── */
+body,
+.site-header,
+.acard,
+.pcard,
+.tbl-wrap,
+.submit-card,
+.contact-card,
+input,
+textarea,
+.tab,
+.site-footer {
+  transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+}
+
+/* ── Signup/Login glass card dark mode ── */
+[data-theme="dark"] .card {
+  background: rgba(0, 10, 30, 0.85);
+  border-color: rgba(255,255,255,0.1);
+}
+
+[data-theme="dark"] .card-top {
+  border-bottom-color: rgba(255,255,255,0.07);
+}
+
+[data-theme="dark"] .f-group input {
+  background: rgba(255,255,255,0.06) !important;
+  border-color: rgba(255,255,255,0.12) !important;
+  color: #fff !important;
+}
+
+[data-theme="dark"] .f-group input::placeholder {
+  color: rgba(255,255,255,0.2) !important;
+}
+
+[data-theme="dark"] #chat-window {
+  background: var(--surface);
+  border-color: var(--border);
+}
+
+[data-theme="dark"] #chat-msgs {
+  background: var(--bg);
+}
+
+[data-theme="dark"] .cmsg.bot {
+  background: var(--surface2);
+  border-color: var(--border);
+  color: var(--text);
+}
+
+[data-theme="dark"] #chat-irow {
+  background: var(--surface);
+  border-top-color: var(--border);
+}
+
+[data-theme="dark"] #chat-inp {
+  background: var(--input-bg);
+  border-color: var(--input-border);
+  color: var(--input-text);
+}

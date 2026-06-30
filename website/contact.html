@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><script>
+(function(){
+  var t = localStorage.getItem('cl2026-theme') ||
+          ((window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light');
+  document.documentElement.setAttribute('data-theme', t);
+})();
+</script>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Contact · Champions League 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;700;800;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+<style>
+:root{
+  --bg:#f5f4f0;--surface:#fff;--border:#e2e0d9;
+  --text:#111110;--muted:#6b6960;
+  --blue:#1a3fa8;--gold:#d4a017;--red:#c0392b;
+  --nav:68px;--r:8px;--rl:14px;
+  --ease:.22s cubic-bezier(.4,0,.2,1);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+a{text-decoration:none;color:inherit}
+ul{list-style:none}
+
+/* NAV */
+.site-header{position:fixed;top:0;left:0;right:0;z-index:999;height:var(--nav);background:rgba(245,244,240,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+.nav-inner{max-width:1200px;margin:0 auto;padding:0 24px;height:100%;display:flex;align-items:center;justify-content:space-between}
+.logo{display:flex;align-items:center;gap:10px}
+.logo-icon{width:34px;height:34px;background:var(--blue);border-radius:50%;display:flex;align-items:center;justify-content:center}
+.logo-icon svg{width:16px;height:16px;fill:#fff}
+.logo-name{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:1.1rem;text-transform:uppercase;letter-spacing:.04em}
+.logo-name span{color:var(--gold)}
+.nav-links{display:flex;gap:4px}
+.nav-links a{padding:7px 15px;border-radius:6px;font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:.9rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);transition:var(--ease)}
+.nav-links a:hover{background:var(--border);color:var(--text)}
+.nav-links a.active{background:var(--blue);color:#fff}
+.burger{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:8px}
+.burger span{display:block;width:22px;height:2px;background:var(--text);border-radius:2px}
+
+/* PAGE */
+.page{padding-top:var(--nav)}
+.page-hero{background:#111110;padding:60px 24px 50px}
+.page-hero .inner{max-width:1200px;margin:0 auto}
+.page-hero .label{font-family:'Barlow Condensed',sans-serif;font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:8px}
+.page-hero h1{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:clamp(2.4rem,6vw,5rem);text-transform:uppercase;color:#fff;line-height:1;margin-bottom:8px}
+.page-hero p{color:rgba(255,255,255,.55);font-size:1rem}
+.section{max-width:1200px;margin:0 auto;padding:52px 24px 80px}
+
+/* LAYOUT */
+.contact-layout{display:grid;grid-template-columns:1fr 1.6fr;gap:40px;align-items:start}
+
+/* SIDEBAR */
+.c-info h2{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:1.7rem;text-transform:uppercase;margin-bottom:14px}
+.c-info > p{color:var(--muted);font-size:.94rem;line-height:1.7;margin-bottom:28px}
+.c-items{display:flex;flex-direction:column;gap:16px}
+.c-item{display:flex;gap:13px;align-items:flex-start}
+.c-icon{width:40px;height:40px;background:rgba(26,63,168,.08);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0}
+.c-item-text strong{display:block;font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+.c-item-text span{font-size:.92rem}
+
+/* MAP */
+.map-section{margin-top:28px}
+.map-label{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.map-title{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:1.1rem;text-transform:uppercase;margin-bottom:12px}
+#map{width:100%;height:240px;border-radius:var(--rl);border:1px solid var(--border);overflow:hidden;cursor:pointer}
+.map-open-btn{margin-top:10px;display:inline-flex;align-items:center;gap:7px;padding:9px 18px;background:var(--blue);color:#fff;border:none;border-radius:var(--r);font-family:'Barlow Condensed',sans-serif;font-size:.88rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;cursor:pointer;transition:var(--ease)}
+.map-open-btn:hover{background:#1530a0;transform:translateY(-1px)}
+
+/* FORM CARD */
+.form-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--rl);padding:36px;box-shadow:0 2px 16px rgba(0,0,0,.06)}
+.form-card h3{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:1.5rem;text-transform:uppercase;margin-bottom:24px;padding-bottom:18px;border-bottom:1px solid var(--border)}
+.f-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.f-field{margin-bottom:18px}
+.f-field label{display:block;font-size:.78rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.f-field label .req{color:var(--red);margin-left:2px}
+.f-field input,.f-field textarea{width:100%;padding:11px 13px;border:1.5px solid var(--border);border-radius:var(--r);background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;font-size:.93rem;outline:none;transition:border-color var(--ease),box-shadow var(--ease),background var(--ease)}
+.f-field input:focus,.f-field textarea:focus{border-color:var(--blue);background:var(--surface);box-shadow:0 0 0 3px rgba(26,63,168,.1)}
+.f-field input.err,.f-field textarea.err{border-color:var(--red);box-shadow:0 0 0 3px rgba(192,57,43,.1)}
+.f-field textarea{resize:vertical;min-height:120px}
+.f-err{display:block;font-size:.78rem;color:var(--red);margin-top:4px;min-height:1em}
+.btn-submit{width:100%;padding:14px 24px;background:var(--blue);color:#fff;border:none;border-radius:var(--r);font-family:'Barlow Condensed',sans-serif;font-size:1rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;transition:var(--ease)}
+.btn-submit:hover{background:#1530a0;box-shadow:0 4px 20px rgba(26,63,168,.35);transform:translateY(-2px)}
+.f-status{margin-top:14px;padding:11px 14px;border-radius:var(--r);font-size:.9rem;font-weight:500;display:none}
+.f-status.ok{display:block;background:rgba(0,150,80,.09);color:#005a2e;border:1px solid rgba(0,150,80,.2)}
+.f-status.fail{display:block;background:rgba(192,57,43,.08);color:var(--red);border:1px solid rgba(192,57,43,.2)}
+
+/* FOOTER */
+.site-footer{background:#111110;color:rgba(255,255,255,.45);text-align:center;padding:28px 24px;font-size:.85rem}
+.site-footer strong{color:#fff}
+.site-footer a{color:var(--gold)}
+
+/* MOBILE */
+@media(max-width:900px){.contact-layout{grid-template-columns:1fr}.f-row{grid-template-columns:1fr}}
+@media(max-width:700px){
+  .burger{display:flex}
+  .nav-links{display:none;position:fixed;top:var(--nav);left:0;right:0;background:var(--surface);border-bottom:1px solid var(--border);flex-direction:column;padding:14px 20px 20px}
+  .nav-links.open{display:flex}
+  .nav-links a{padding:11px 14px;font-size:1rem}
+  .form-card{padding:22px}
+}
+
+/* ── CHATBOT ── */
+#chat-bubble{position:fixed;bottom:28px;right:28px;z-index:10000;display:flex;flex-direction:column;align-items:flex-end;gap:12px}
+#chat-toggle{width:56px;height:56px;border-radius:50%;background:var(--blue);color:#fff;border:none;cursor:pointer;box-shadow:0 4px 20px rgba(26,63,168,.45);display:flex;align-items:center;justify-content:center;transition:transform .2s,box-shadow .2s}
+#chat-toggle:hover{transform:scale(1.08);box-shadow:0 6px 28px rgba(26,63,168,.55)}
+#chat-toggle svg{width:24px;height:24px;fill:#fff}
+#chat-window{width:340px;background:#fff;border-radius:16px;box-shadow:0 8px 40px rgba(0,0,0,.18);border:1px solid var(--border);display:none;flex-direction:column;overflow:hidden;max-height:480px}
+#chat-window.open{display:flex}
+#chat-head{background:#111110;padding:14px 16px;display:flex;align-items:center;gap:10px}
+#chat-head .avatar{width:36px;height:36px;border-radius:50%;background:var(--blue);display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0}
+#chat-head .info strong{display:block;color:#fff;font-size:.92rem;font-family:'Barlow Condensed',sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.05em}
+#chat-head .info small{color:rgba(255,255,255,.45);font-size:.75rem}
+#chat-head .close-btn{margin-left:auto;background:none;border:none;color:rgba(255,255,255,.5);cursor:pointer;font-size:1.2rem;line-height:1;padding:2px 6px}
+#chat-head .close-btn:hover{color:#fff}
+#chat-msgs{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px;background:#f9f8f6}
+.msg{max-width:82%;padding:10px 13px;border-radius:12px;font-size:.88rem;line-height:1.5}
+.msg.bot{align-self:flex-start;background:#fff;border:1px solid var(--border);border-radius:4px 12px 12px 12px;color:var(--text)}
+.msg.user{align-self:flex-end;background:var(--blue);color:#fff;border-radius:12px 12px 4px 12px}
+.msg.bot .sender{font-size:.7rem;color:var(--muted);margin-bottom:3px;font-weight:600;text-transform:uppercase;letter-spacing:.06em}
+.quick-btns{display:flex;flex-wrap:wrap;gap:6px;padding:0 16px 12px}
+.quick-btn{padding:5px 11px;border:1.5px solid var(--blue);border-radius:20px;font-size:.78rem;color:var(--blue);background:none;cursor:pointer;font-family:'DM Sans',sans-serif;transition:var(--ease)}
+.quick-btn:hover{background:var(--blue);color:#fff}
+#chat-input-row{display:flex;padding:10px 12px;gap:8px;border-top:1px solid var(--border);background:#fff}
+#chat-input{flex:1;padding:9px 13px;border:1.5px solid var(--border);border-radius:20px;font-family:'DM Sans',sans-serif;font-size:.88rem;outline:none;transition:border-color .2s}
+#chat-input:focus{border-color:var(--blue)}
+#chat-send{width:36px;height:36px;border-radius:50%;background:var(--blue);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:transform .15s}
+#chat-send:hover{transform:scale(1.1)}
+#chat-send svg{width:15px;height:15px;fill:#fff}
+
+/* ── Dark mode: schedule/leaderboard form inputs ── */
+[data-theme="dark"] .form-group input,
+[data-theme="dark"] .form-group select,
+[data-theme="dark"] .form-group textarea {
+  background: var(--input-bg) !important;
+  border-color: var(--input-border) !important;
+  color: var(--input-text) !important;
+}
+[data-theme="dark"] .submit-card-head {
+  background: #010409;
+}
+[data-theme="dark"] .submit-card-body {
+  background: var(--surface);
+}
+[data-theme="dark"] .lb-row-gold,
+[data-theme="dark"] .lb-row-silver,
+[data-theme="dark"] .lb-row-bronze {
+  opacity: 0.9;
+}
+[data-theme="dark"] .legend {
+  color: var(--muted);
+}
+
+</style>
+<link rel="stylesheet" href="theme.css"/>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="nav-inner">
+    <a href="index.html" class="logo">
+      <div class="logo-icon"><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.6L22 9.6l-5 4.8 1.2 6.8L12 18l-6.2 3.2L7 14.4 2 9.6l7.1-1L12 2z"/></svg></div>
+      <span class="logo-name">CL <span>2026</span></span>
+    </a>
+    <button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+    <ul class="nav-links" id="nav">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="schedule.html">Schedule</a></li>
+      <li><a href="players.html">Players</a></li>
+      <li><a href="contact.html" class="active">Contact</a></li>
+    </ul>
+  </div>
+</header>
+
+<main class="page">
+  <div class="page-hero">
+    <div class="inner">
+      <p class="label">Get in Touch</p>
+      <h1>Contact Us</h1>
+      <p>Questions, media enquiries, or feedback — we'd love to hear from you.</p>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="contact-layout">
+
+      <!-- SIDEBAR -->
+      <aside class="c-info">
+        <h2>Let's Connect</h2>
+        <p>Reach out to the Champions League 2026 media team for press accreditations, partnership enquiries, ticketing information, or general questions about the tournament.</p>
+        <div class="c-items">
+          <div class="c-item">
+            <div class="c-icon">📍</div>
+            <div class="c-item-text">
+              <strong>Address</strong>
+              <span>E-11/3, 631-B, Islamabad, Pakistan</span>
+            </div>
+          </div>
+          <div class="c-item">
+            <div class="c-icon">📧</div>
+            <div class="c-item-text">
+              <strong>Email</strong>
+              <span>media@cl2026.uefa.com</span>
+            </div>
+          </div>
+          <div class="c-item">
+            <div class="c-icon">📞</div>
+            <div class="c-item-text">
+              <strong>Press Hotline</strong>
+              <span>+92 51 000 0000</span>
+            </div>
+          </div>
+          <div class="c-item">
+            <div class="c-icon">🕐</div>
+            <div class="c-item-text">
+              <strong>Office Hours</strong>
+              <span>Mon – Fri, 09:00 – 18:00 PKT</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- MAP -->
+        <div class="map-section">
+          <p class="map-label">Our Location</p>
+          <p class="map-title">Find Us on the Map</p>
+          <div id="map"></div>
+          <button class="map-open-btn" onclick="openInMaps()">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            Open in Maps
+          </button>
+        </div>
+      </aside>
+
+      <!-- FORM -->
+      <div class="form-card">
+        <h3>Send a Message</h3>
+        <form id="cform" novalidate onsubmit="submitForm(event)">
+          <div class="f-row">
+            <div class="f-field">
+              <label for="fname">Full Name <span class="req">*</span></label>
+              <input type="text" id="fname" placeholder="Your full name" autocomplete="name"/>
+              <span class="f-err" id="err-name"></span>
+            </div>
+            <div class="f-field">
+              <label for="femail">Email <span class="req">*</span></label>
+              <input type="email" id="femail" placeholder="you@example.com" autocomplete="email"/>
+              <span class="f-err" id="err-email"></span>
+            </div>
+          </div>
+          <div class="f-field">
+            <label for="fsubject">Subject <span class="req">*</span></label>
+            <input type="text" id="fsubject" placeholder="What is your enquiry about?"/>
+            <span class="f-err" id="err-subject"></span>
+          </div>
+          <div class="f-field">
+            <label for="fmsg">Message <span class="req">*</span></label>
+            <textarea id="fmsg" placeholder="Write your message here (at least 20 characters)…"></textarea>
+            <span class="f-err" id="err-msg"></span>
+          </div>
+          <button type="submit" class="btn-submit">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+            Send Message
+          </button>
+          <div class="f-status" id="f-status"></div>
+        </form>
+      </div>
+
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <p>© 2026 <strong>Champions League 2026</strong>. All rights reserved. &nbsp;·&nbsp; <a href="contact.html">Contact Us</a></p>
+</footer>
+
+<!-- ── CHATBOT ── -->
+<div id="chat-bubble">
+  <div id="chat-window">
+    <div id="chat-head">
+      <div class="avatar">⚽</div>
+      <div class="info">
+        <strong>CL 2026 Assistant</strong>
+        <small>Online · Ask me anything</small>
+      </div>
+      <button class="close-btn" onclick="toggleChat()">✕</button>
+    </div>
+    <div id="chat-msgs"></div>
+    <div class="quick-btns" id="quick-btns">
+      <button class="quick-btn" onclick="sendQuick('How do I register?')">How to register?</button>
+      <button class="quick-btn" onclick="sendQuick('Show me the leaderboard')">Leaderboard</button>
+      <button class="quick-btn" onclick="sendQuick('When is the next match?')">Next match?</button>
+      <button class="quick-btn" onclick="sendQuick('Who are the top players?')">Top players?</button>
+    </div>
+    <div id="chat-input-row">
+      <input id="chat-input" type="text" placeholder="Type your question…" onkeydown="if(event.key==='Enter')sendMsg()"/>
+      <button id="chat-send" onclick="sendMsg()">
+        <svg viewBox="0 0 24 24"><path d="M22 2L11 13M22 2L15 22l-4-9-9-4 20-7z"/></svg>
+      </button>
+    </div>
+  </div>
+  <button id="chat-toggle" onclick="toggleChat()" title="Chat with us">
+    <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+  </button>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+// ── NAV ──
+document.getElementById('burger').addEventListener('click',()=>document.getElementById('nav').classList.toggle('open'));
+
+// ── MAP ──
+const LAT = 33.6844;
+const LNG = 73.0479;
+const map = L.map('map', { zoomControl: true, scrollWheelZoom: false }).setView([LAT, LNG], 15);
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+  attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+  maxZoom: 19
+}).addTo(map);
+
+const customIcon = L.divIcon({
+  className: '',
+  html: `<div style="width:36px;height:36px;background:#1a3fa8;border-radius:50% 50% 50% 0;transform:rotate(-45deg);border:3px solid #fff;box-shadow:0 2px 12px rgba(0,0,0,0.3)"><div style="width:10px;height:10px;background:#d4a017;border-radius:50%;margin:10px auto;"></div></div>`,
+  iconSize: [36, 36],
+  iconAnchor: [18, 36],
+  popupAnchor: [0, -40]
+});
+
+L.marker([LAT, LNG], { icon: customIcon })
+  .addTo(map)
+  .bindPopup('<strong style="font-family:sans-serif">CL 2026 HQ</strong><br><small>E-11/3, 631-B, Islamabad</small><br><a href="https://www.openstreetmap.org/?mlat=33.6844&mlon=73.0479#map=16/33.6844/73.0479" target="_blank" style="color:#1a3fa8;font-size:12px">Open in OpenStreetMap ↗</a>')
+  .openPopup();
+
+map.on('click', function() { openInMaps(); });
+
+function openInMaps() {
+  window.open(`https://www.openstreetmap.org/?mlat=${LAT}&mlon=${LNG}#map=17/${LAT}/${LNG}`, '_blank');
+}
+
+// ── FORM ──
+function setErr(id,msg){ document.getElementById('err-'+id).textContent=msg; }
+function clearErr(id){ setErr(id,''); }
+['fname','femail','fsubject','fmsg'].forEach(id=>{
+  document.getElementById(id).addEventListener('input',function(){
+    this.classList.remove('err');
+    const key={fname:'name',femail:'email',fsubject:'subject',fmsg:'msg'}[id];
+    clearErr(key);
+  });
+});
+async function submitForm(e){
+  e.preventDefault();
+  const name=document.getElementById('fname').value.trim();
+  const email=document.getElementById('femail').value.trim();
+  const subject=document.getElementById('fsubject').value.trim();
+  const msg=document.getElementById('fmsg').value.trim();
+  const status=document.getElementById('f-status');
+  let ok=true;
+  ['name','email','subject','msg'].forEach(k=>clearErr(k));
+  ['fname','femail','fsubject','fmsg'].forEach(id=>document.getElementById(id).classList.remove('err'));
+  status.className='f-status';
+  if(!name){setErr('name','Please enter your name.');document.getElementById('fname').classList.add('err');ok=false;}
+  if(!email||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){setErr('email','Please enter a valid email address.');document.getElementById('femail').classList.add('err');ok=false;}
+  if(!subject){setErr('subject','Please enter a subject.');document.getElementById('fsubject').classList.add('err');ok=false;}
+  if(!msg||msg.length<20){setErr('msg','Message must be at least 20 characters.');document.getElementById('fmsg').classList.add('err');ok=false;}
+  if(!ok) return;
+  const btn=document.querySelector('.btn-submit');
+  btn.disabled=true; btn.textContent='Sending…';
+  try{
+    const res=await fetch('http://localhost:3000/api/contact',{
+      method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({name,email,subject,message:msg})
+    });
+    const data=await res.json();
+    if(!res.ok){status.textContent='❌ '+(data.error||'Failed to send.');status.className='f-status fail';}
+    else{status.textContent='✅ Message saved! We\'ll get back to you within 24 hours.';status.className='f-status ok';document.getElementById('cform').reset();}
+  }catch{
+    /* fallback: save to localStorage if server offline */
+    const msgs=JSON.parse(localStorage.getItem('cl2026_contact_msgs')||'[]');
+    msgs.push({name,email,subject,message:msg,sentAt:new Date().toISOString()});
+    localStorage.setItem('cl2026_contact_msgs',JSON.stringify(msgs));
+    status.textContent='✅ Message saved locally (server offline). Will sync when backend is running.';
+    status.className='f-status ok';
+    document.getElementById('cform').reset();
+  }
+  btn.disabled=false; btn.textContent='Send Message';
+}
+
+// ── CHATBOT ──
+let chatOpen = false;
+let greeted = false;
+
+const KB = [
+  { q:['register','sign up','signup','create account','join'], a:`To register for Champions League 2026:\n1. Click <b>Sign Up</b> in the top-right corner or go to <a href="signup.html">signup.html</a>.\n2. Enter your name, email, and a password.\n3. Submit the form — your account is created instantly!\n4. Log in via the <a href="login.html">Login page</a> to access your dashboard.` },
+  { q:['login','log in','sign in'], a:`To log in:\n1. Visit the <a href="login.html">Login page</a>.\n2. Enter your registered email and password.\n3. Click <b>Login</b> and you'll be taken to your player dashboard.` },
+  { q:['leaderboard','ranking','rank','top score','standings','points'], a:`The <a href="tournaments.html">Tournaments</a>
+      <li><a href="leaderboard.html">Leaderboard</a> shows all player rankings by points scored. You can:\n• View the full live leaderboard\n• Submit your own score from the leaderboard page\n• See top players in real time.\nClick <b>Leaderboard</b> in the nav to check it out!` },
+  { q:['schedule','match','fixture','game','when','next match','upcoming'], a:`Check our <a href="schedule.html">Schedule page</a> for all upcoming and past matches, including dates, teams, and venues. The full 2026 tournament fixtures are listed there!` },
+  { q:['player','squad','team','roster','who'], a:`Visit the <a href="players.html">Players page</a> to browse all registered participants, their stats, positions, and club affiliations.` },
+  { q:['contact','email','phone','address','location','reach'], a:`You're already on the Contact page! 📍 You can:\n• Fill out the <b>contact form</b> on the right\n• Email us at <b>media@cl2026.uefa.com</b>\n• Find us at <b>E-11/3, 631-B, Islamabad</b> (see the map below)` },
+  { q:['map','location','where','find us','directions'], a:`Our office is at <b>E-11/3, 631-B, Islamabad, Pakistan</b>. You can see it on the interactive map on this page — click the map or the <b>"Open in Maps"</b> button to get directions via OpenStreetMap.` },
+  { q:['score','submit score','add score'], a:`To submit your score, go to the <a href="leaderboard.html">Leaderboard page</a>, enter your name and score in the <b>"Submit Your Score"</b> form on the right side, and click Submit.` },
+  { q:['password','forgot','reset'], a:`Currently, password reset is done manually. Please contact us at <b>media@cl2026.uefa.com</b> with your registered email and we'll reset it for you within 24 hours.` },
+  { q:['hello','hi','hey','helo','hii'], a:`Hey there! 👋 I'm the CL 2026 Assistant. Ask me anything about registering, the leaderboard, match schedules, players, or how to contact us!` },
+  { q:['thanks','thank you','thx','ty'], a:`You're welcome! ⚽ Let me know if there's anything else I can help with.` },
+  { q:['bye','goodbye','see you'], a:`See you on the pitch! 🏆 Come back anytime.` },
+  { q:['what is','about','cl2026','champions league'], a:`<b>Champions League 2026</b> is an elite football tournament featuring top clubs from across the globe. The website lets you track matches, view player stats, check the live leaderboard, and connect with the media team.` },
+  { q:['help','what can you do','options'], a:`I can help you with:\n• 📋 <b>How to register</b> an account\n• 🔐 <b>How to log in</b>\n• 🏆 <b>Leaderboard</b> & submitting scores\n• 📅 <b>Match schedule</b>\n• 👤 <b>Player information</b>\n• 📍 <b>Location & contact</b> details\nJust type your question!` },
+];
+
+function botReply(text) {
+  const msgs = document.getElementById('chat-msgs');
+  const div = document.createElement('div');
+  div.className = 'msg bot';
+  div.innerHTML = `<div class="sender">CL 2026 Bot</div>${text.replace(/\n/g,'<br>')}`;
+  msgs.appendChild(div);
+  msgs.scrollTop = msgs.scrollHeight;
+}
+
+function userMsg(text) {
+  const msgs = document.getElementById('chat-msgs');
+  const div = document.createElement('div');
+  div.className = 'msg user';
+  div.textContent = text;
+  msgs.appendChild(div);
+  msgs.scrollTop = msgs.scrollHeight;
+}
+
+function getBotAnswer(input) {
+  const lower = input.toLowerCase();
+  for (const item of KB) {
+    if (item.q.some(kw => lower.includes(kw))) return item.a;
+  }
+  return `I'm not sure about that one! 🤔 Try asking about:<br>• Registration or login<br>• The leaderboard or scores<br>• Match schedule<br>• Player info<br>• Our location/contact<br><br>Or email us at <b>media@cl2026.uefa.com</b>`;
+}
+
+function sendMsg() {
+  const input = document.getElementById('chat-input');
+  const text = input.value.trim();
+  if (!text) return;
+  userMsg(text);
+  input.value = '';
+  setTimeout(() => botReply(getBotAnswer(text)), 400);
+}
+
+function sendQuick(text) {
+  userMsg(text);
+  document.getElementById('quick-btns').style.display = 'none';
+  setTimeout(() => botReply(getBotAnswer(text)), 400);
+}
+
+function toggleChat() {
+  chatOpen = !chatOpen;
+  const win = document.getElementById('chat-window');
+  win.classList.toggle('open', chatOpen);
+  if (chatOpen && !greeted) {
+    greeted = true;
+    setTimeout(() => botReply('👋 Welcome to <b>Champions League 2026</b>! I\'m your assistant. Ask me about registration, the leaderboard, match schedules, players, or our location. How can I help?'), 300);
+  }
+}
+</script>
+<script src="theme.js"></script>
+
+<script>
+/* Auth nav */
+(function(){
+  const u=JSON.parse(localStorage.getItem('cl2026_user')||'null');
+  if(!u)return;
+  document.querySelectorAll('.nav-links a[href="signup.html"],.nav-links a[href="login.html"]').forEach(a=>{
+    a.parentElement.innerHTML=`<a href="${u.role==='admin'?'admin.html':'profile.html'}">👤 ${u.name.split(' ')[0]}</a>`;
+  });
+})();
+/* Scroll reveal */
+const _cio=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.style.opacity='1';e.target.style.transform='none';_cio.unobserve(e.target);}});
+},{threshold:0.1});
+document.querySelectorAll('.contact-card,.c-card,.map-card').forEach((el,i)=>{
+  el.style.opacity='0';el.style.transform='translateY(20px)';el.style.transition=`opacity .6s ${i*.12}s ease,transform .6s ${i*.12}s ease`;
+  _cio.observe(el);
+});
+</script>
+</body>
+</html>

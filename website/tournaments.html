@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><script>(function(){var t=localStorage.getItem('cl2026-theme')||((window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light');document.documentElement.setAttribute('data-theme',t);})();</script>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Tournaments · Champions League 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;700;800;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+:root{--bg:#f5f4f0;--surface:#fff;--border:#e2e0d9;--text:#111110;--muted:#6b6960;--blue:#1a3fa8;--gold:#d4a017;--green:#16a34a;--red:#dc2626;--nav:68px;--r:8px;--rl:14px;--ease:.22s cubic-bezier(.4,0,.2,1);}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);line-height:1.6}a{text-decoration:none;color:inherit}ul{list-style:none}
+.site-header{position:fixed;top:0;left:0;right:0;z-index:999;height:var(--nav);background:rgba(245,244,240,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+.nav-inner{max-width:1200px;margin:0 auto;padding:0 24px;height:100%;display:flex;align-items:center;justify-content:space-between}
+.logo{display:flex;align-items:center;gap:10px}.logo-icon{width:34px;height:34px;background:var(--blue);border-radius:50%;display:flex;align-items:center;justify-content:center}.logo-icon svg{width:16px;height:16px;fill:#fff}
+.logo-name{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:1.1rem;text-transform:uppercase;letter-spacing:.04em}.logo-name span{color:var(--gold)}
+.nav-links{display:flex;gap:4px}.nav-links a{padding:7px 15px;border-radius:6px;font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:.9rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);transition:var(--ease)}.nav-links a:hover{background:var(--border);color:var(--text)}.nav-links a.active{background:var(--blue);color:#fff}
+.burger{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:8px}.burger span{display:block;width:22px;height:2px;background:var(--text);border-radius:2px}
+.page{padding-top:var(--nav)}
+.page-hero{background:#111110;padding:52px 24px 44px;position:relative;overflow:hidden}
+.page-hero::before{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.03)1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.03)1px,transparent 1px);background-size:48px 48px}
+.page-hero::after{content:'';position:absolute;left:0;top:0;bottom:0;width:4px;background:linear-gradient(to bottom,var(--gold),transparent)}
+.page-hero .inner{position:relative;z-index:1;max-width:1200px;margin:0 auto}
+.page-hero .label{font-family:'Barlow Condensed',sans-serif;font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:8px}
+.page-hero h1{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:clamp(2.4rem,5vw,4rem);text-transform:uppercase;color:#fff;line-height:.95;margin-bottom:12px}
+.page-hero p{color:rgba(255,255,255,.55);font-size:.97rem;max-width:500px}
+.section{max-width:1200px;margin:0 auto;padding:48px 24px}
+.filter-row{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:32px}
+.search-inp{flex:1;min-width:200px;padding:10px 16px;border:1.5px solid var(--border);border-radius:var(--r);font-family:'DM Sans',sans-serif;font-size:.92rem;background:var(--surface);color:var(--text);outline:none;transition:border-color .2s}
+.search-inp:focus{border-color:var(--blue)}
+.filter-btn{padding:9px 18px;border:1.5px solid var(--border);border-radius:var(--r);font-family:'Barlow Condensed',sans-serif;font-size:.85rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;background:var(--surface);color:var(--muted);cursor:pointer;transition:var(--ease)}
+.filter-btn:hover{border-color:var(--blue);color:var(--blue)}.filter-btn.active{background:var(--blue);color:#fff;border-color:var(--blue)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:20px}
+.tcard{background:var(--surface);border:1px solid var(--border);border-radius:var(--rl);overflow:hidden;transition:box-shadow var(--ease),transform var(--ease);animation:fadeIn .4s ease both}
+.tcard:nth-child(1){animation-delay:.05s}.tcard:nth-child(2){animation-delay:.1s}.tcard:nth-child(3){animation-delay:.15s}.tcard:nth-child(4){animation-delay:.2s}.tcard:nth-child(5){animation-delay:.25s}.tcard:nth-child(6){animation-delay:.3s}
+@keyframes fadeIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.tcard:hover{box-shadow:0 8px 32px rgba(0,0,0,.12);transform:translateY(-3px)}
+.tcard-top{height:6px;background:linear-gradient(90deg,var(--blue),var(--gold))}
+.tcard-top.live{background:linear-gradient(90deg,#16a34a,#22c55e)}
+.tcard-top.completed{background:linear-gradient(90deg,#6b7280,#9ca3af)}
+.tcard-body{padding:22px}
+.tcard-game{font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--blue);margin-bottom:6px}
+.tcard-title{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:1.25rem;text-transform:uppercase;margin-bottom:14px;line-height:1.2}
+.meta-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
+.meta-item .mk{font-size:.68rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:2px}
+.meta-item .mv{font-size:.9rem;font-weight:600}
+.prize{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:1.1rem;color:var(--gold)}
+.slot-bar{height:5px;background:var(--border);border-radius:3px;overflow:hidden;margin-bottom:16px}
+.slot-fill{height:100%;background:var(--blue);border-radius:3px;transition:width .5s ease}
+.slot-fill.full{background:var(--red)}
+.tcard-foot{display:flex;align-items:center;justify-content:space-between;padding:14px 22px;background:rgba(0,0,0,.025);border-top:1px solid var(--border)}
+.badge-status{display:inline-block;padding:4px 10px;border-radius:20px;font-size:.7rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.s-upcoming{background:rgba(26,63,168,.1);color:var(--blue)}
+.s-live{background:rgba(22,163,74,.1);color:var(--green);animation:livePulse 1.5s infinite}
+@keyframes livePulse{0%,100%{opacity:1}50%{opacity:.6}}
+.s-completed{background:rgba(107,114,128,.1);color:#6b7280}
+.btn-register{padding:8px 18px;border-radius:var(--r);font-family:'Barlow Condensed',sans-serif;font-size:.85rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;background:var(--blue);color:#fff;border:none;cursor:pointer;transition:var(--ease)}
+.btn-register:hover{background:#1530a0;transform:translateY(-1px)}
+.btn-register:disabled{background:var(--border);color:var(--muted);cursor:default;transform:none}
+
+/* REGISTRATION MODAL */
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:2000;align-items:center;justify-content:center;backdrop-filter:blur(4px)}
+.modal-overlay.open{display:flex}
+.modal{background:var(--surface);border-radius:var(--rl);padding:28px;width:100%;max-width:540px;max-height:92vh;overflow-y:auto;box-shadow:0 20px 60px rgba(0,0,0,.25);animation:fadeIn .25s ease}
+.modal-head{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:20px;padding-bottom:14px;border-bottom:1px solid var(--border)}
+.modal-close{background:none;border:none;cursor:pointer;font-size:1.5rem;color:var(--muted);padding:0 4px;line-height:1}.modal-close:hover{color:var(--text)}
+.f-group{margin-bottom:14px}
+.f-group label{display:block;font-size:.72rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:5px}
+.f-group input,.f-group select{width:100%;padding:10px 13px;border:1.5px solid var(--border);border-radius:var(--r);font-family:'DM Sans',sans-serif;font-size:.92rem;background:var(--surface);color:var(--text);outline:none;transition:border-color .2s}
+.f-group input:focus,.f-group select:focus{border-color:var(--blue)}
+.f-row-2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.payment-section{background:rgba(26,63,168,.04);border:1px solid rgba(26,63,168,.15);border-radius:var(--r);padding:16px;margin:14px 0}
+.payment-section h4{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:.95rem;text-transform:uppercase;margin-bottom:12px;color:var(--blue)}
+.pay-methods{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:12px}
+.pay-btn{padding:8px 6px;border:1.5px solid var(--border);border-radius:var(--r);background:var(--surface);cursor:pointer;font-size:.75rem;font-weight:600;text-align:center;transition:var(--ease);color:var(--text)}
+.pay-btn:hover{border-color:var(--blue);color:var(--blue)}.pay-btn.selected{border-color:var(--blue);background:rgba(26,63,168,.08);color:var(--blue)}
+.f-status{padding:12px 16px;border-radius:var(--r);font-size:.9rem;margin-top:12px;display:none}
+.f-status.ok{display:block;background:#f0fdf4;color:#15803d;border:1px solid #86efac}
+.f-status.fail{display:block;background:#fef2f2;color:#b91c1c;border:1px solid #fca5a5}
+.empty-state{text-align:center;padding:60px 20px;color:var(--muted)}
+.empty-state .ei{font-size:3rem;margin-bottom:12px}
+@media(max-width:700px){.burger{display:flex}.nav-links{display:none;position:fixed;top:var(--nav);left:0;right:0;background:var(--surface);border-bottom:1px solid var(--border);flex-direction:column;padding:14px 20px 20px}.nav-links.open{display:flex}.nav-links a{padding:11px 14px}.pay-methods{grid-template-columns:1fr 1fr}.meta-grid{grid-template-columns:1fr}}
+</style>
+<link rel="stylesheet" href="theme.css"/>
+</head>
+<body>
+<header class="site-header">
+  <div class="nav-inner">
+    <a href="index.html" class="logo"><div class="logo-icon"><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.6L22 9.6l-5 4.8 1.2 6.8L12 18l-6.2 3.2L7 14.4 2 9.6l7.1-1L12 2z"/></svg></div><span class="logo-name">CL <span>2026</span></span></a>
+    <button class="burger" id="burger"><span></span><span></span><span></span></button>
+    <ul class="nav-links" id="nav">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="schedule.html">Schedule</a></li>
+      <li><a href="players.html">Players</a></li>
+      <li><a href="tournaments.html" class="active">Tournaments</a></li>
+      <li><a href="leaderboard.html">Leaderboard</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li id="navAuthLink"><a href="signup.html">Sign Up</a></li>
+    </ul>
+  </div>
+</header>
+
+<main class="page">
+  <div class="page-hero">
+    <div class="inner">
+      <p class="label">2025 / 26 Season</p>
+      <h1>Tournaments</h1>
+      <p>Browse all active, upcoming and completed tournaments. Register directly with payment.</p>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="filter-row">
+      <input class="search-inp" id="searchInp" placeholder="Search tournaments…" oninput="renderCards()"/>
+      <button class="filter-btn active" data-filter="all" onclick="setFilter('all',this)">All</button>
+      <button class="filter-btn" data-filter="upcoming" onclick="setFilter('upcoming',this)">Upcoming</button>
+      <button class="filter-btn" data-filter="live" onclick="setFilter('live',this)">Live</button>
+      <button class="filter-btn" data-filter="completed" onclick="setFilter('completed',this)">Completed</button>
+    </div>
+    <div class="grid" id="cardGrid">
+      <div class="empty-state"><div class="ei">⏳</div><p>Loading tournaments…</p></div>
+    </div>
+  </div>
+</main>
+
+<!-- Registration + Payment Modal -->
+<div class="modal-overlay" id="regModal">
+  <div class="modal">
+    <div class="modal-head">
+      <div><div style="font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--blue);margin-bottom:4px">Registration</div>
+      <h3 id="modalTitle" style="font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:1.2rem;text-transform:uppercase">Tournament Name</h3></div>
+      <button class="modal-close" onclick="closeModal()">×</button>
+    </div>
+    <div class="f-row-2">
+      <div class="f-group"><label>Player Name *</label><input id="rName" placeholder="Your in-game name"/></div>
+      <div class="f-group"><label>Team Name *</label><input id="rTeam" placeholder="Team name"/></div>
+    </div>
+    <div class="f-row-2">
+      <div class="f-group"><label>Email *</label><input id="rEmail" type="email" placeholder="Your email"/></div>
+      <div class="f-group"><label>Country</label><input id="rCountry" placeholder="Country"/></div>
+    </div>
+
+    <div class="payment-section">
+      <h4>💳 Payment Method</h4>
+      <div class="pay-methods" id="payMethods">
+        <button class="pay-btn" onclick="selectPay('JazzCash',this)">📱 JazzCash</button>
+        <button class="pay-btn" onclick="selectPay('EasyPaisa',this)">💚 EasyPaisa</button>
+        <button class="pay-btn" onclick="selectPay('Stripe',this)">💳 Stripe</button>
+        <button class="pay-btn" onclick="selectPay('PayPal',this)">🅿️ PayPal</button>
+        <button class="pay-btn" onclick="selectPay('USDT',this)">🔷 USDT</button>
+        <button class="pay-btn" onclick="selectPay('Bitcoin',this)">₿ Bitcoin</button>
+      </div>
+      <div class="f-group"><label>Transaction ID</label><input id="rTxId" placeholder="e.g. TXN123456 (optional)"/></div>
+    </div>
+
+    <button style="width:100%;padding:13px;background:var(--blue);color:#fff;border:none;border-radius:var(--r);font-family:'Barlow Condensed',sans-serif;font-size:1rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;cursor:pointer;transition:var(--ease)" id="submitRegBtn" onclick="submitReg()">Register Now</button>
+    <div class="f-status" id="regStatus"></div>
+  </div>
+</div>
+
+<footer style="background:#111110;color:rgba(255,255,255,.45);text-align:center;padding:28px 24px;font-size:.85rem">
+  <p>© 2026 <strong style="color:#fff">Champions League 2026</strong>. All rights reserved. · <a href="contact.html" style="color:var(--gold)">Contact Us</a></p>
+</footer>
+
+<script>
+const API='http://localhost:3000';
+let allTournaments=[];
+let selectedPayMethod='';
+let currentTourneyId='';
+const token=localStorage.getItem('cl2026_token');
+const currentUser=JSON.parse(localStorage.getItem('cl2026_user')||'null');
+
+document.getElementById('burger').addEventListener('click',()=>document.getElementById('nav').classList.toggle('open'));
+
+/* Update nav based on auth */
+const navAuth=document.getElementById('navAuthLink');
+if(currentUser){ navAuth.innerHTML=`<a href="profile.html">👤 ${currentUser.name.split(' ')[0]}</a>`; }
+
+async function loadTournaments(){
+  try{
+    const res=await fetch(`${API}/tournaments`);
+    allTournaments=await res.json();
+  }catch{
+    allTournaments=[
+      {id:'t1',title:'PUBG Global Championship',game:'PUBG',location:'Dubai',date:'2026-03-15',status:'upcoming',prize:'$500,000',slots:32,registered:0},
+      {id:'t2',title:'Valorant Masters',game:'Valorant',location:'Tokyo',date:'2026-04-20',status:'upcoming',prize:'$400,000',slots:16,registered:0},
+      {id:'t3',title:'CS2 Major Berlin',game:'CS2',location:'Berlin',date:'2026-05-10',status:'upcoming',prize:'$1,000,000',slots:24,registered:0},
+    ];
+  }
+  renderCards();
+}
+
+let currentFilter='all';
+function setFilter(f,btn){
+  currentFilter=f;
+  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  renderCards();
+}
+
+function renderCards(){
+  const q=document.getElementById('searchInp').value.toLowerCase();
+  let list=allTournaments.filter(t=>{
+    const matchF=currentFilter==='all'||t.status===currentFilter;
+    const matchS=!q||t.title.toLowerCase().includes(q)||t.game.toLowerCase().includes(q)||t.location.toLowerCase().includes(q);
+    return matchF&&matchS;
+  });
+  const grid=document.getElementById('cardGrid');
+  if(!list.length){grid.innerHTML='<div class="empty-state"><div class="ei">🔍</div><p>No tournaments match your search.</p></div>';return;}
+  grid.innerHTML=list.map((t,i)=>{
+    const pct=t.slots?Math.min(100,Math.round(((t.registered||0)/t.slots)*100)):0;
+    const full=(t.registered||0)>=t.slots;
+    const date=t.date?new Date(t.date).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}):'TBA';
+    return `<div class="tcard" style="animation-delay:${i*.07}s">
+      <div class="tcard-top ${t.status}"></div>
+      <div class="tcard-body">
+        <div class="tcard-game">${t.game}</div>
+        <div class="tcard-title">${t.title}</div>
+        <div class="meta-grid">
+          <div class="meta-item"><div class="mk">📍 Location</div><div class="mv">${t.location}</div></div>
+          <div class="meta-item"><div class="mk">📅 Date</div><div class="mv">${date}</div></div>
+          <div class="meta-item"><div class="mk">🏆 Prize</div><div class="prize">${t.prize||'TBA'}</div></div>
+          <div class="meta-item"><div class="mk">👥 Slots</div><div class="mv">${t.registered||0}/${t.slots||'∞'}</div></div>
+        </div>
+        ${t.slots?`<div class="slot-bar"><div class="slot-fill${full?' full':''}" style="width:${pct}%"></div></div>`:''}
+      </div>
+      <div class="tcard-foot">
+        <span class="badge-status s-${t.status}">${t.status}</span>
+        ${t.status==='upcoming'&&!full?`<button class="btn-register" onclick="openReg('${t.id}','${t.title.replace(/'/g,"\\'")}')">Register →</button>`:t.status==='live'&&!full?`<button class="btn-register" onclick="openReg('${t.id}','${t.title.replace(/'/g,"\\'")}')">Join Now →</button>`:`<button class="btn-register" disabled>${full?'Full':'Closed'}</button>`}
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function openReg(id,title){
+  if(!token){
+    if(confirm('You need to be logged in to register. Go to login page?')) window.location.href='login.html';
+    return;
+  }
+  currentTourneyId=id;
+  document.getElementById('modalTitle').textContent=title;
+  document.getElementById('rName').value=currentUser?.name||'';
+  document.getElementById('rEmail').value=currentUser?.email||'';
+  document.getElementById('rTeam').value='';
+  document.getElementById('rCountry').value=currentUser?.country||'';
+  document.getElementById('rTxId').value='';
+  document.getElementById('regStatus').className='f-status';
+  selectedPayMethod='';
+  document.querySelectorAll('.pay-btn').forEach(b=>b.classList.remove('selected'));
+  document.getElementById('regModal').classList.add('open');
+}
+function closeModal(){document.getElementById('regModal').classList.remove('open');}
+document.getElementById('regModal').addEventListener('click',e=>{if(e.target===document.getElementById('regModal'))closeModal();});
+
+function selectPay(method,btn){
+  selectedPayMethod=method;
+  document.querySelectorAll('.pay-btn').forEach(b=>b.classList.remove('selected'));
+  btn.classList.add('selected');
+}
+
+async function submitReg(){
+  const name=document.getElementById('rName').value.trim();
+  const team=document.getElementById('rTeam').value.trim();
+  const email=document.getElementById('rEmail').value.trim();
+  const st=document.getElementById('regStatus');
+  if(!name||!team||!email){st.textContent='❌ Player name, team, and email are required.';st.className='f-status fail';return;}
+  if(!selectedPayMethod){st.textContent='❌ Please select a payment method.';st.className='f-status fail';return;}
+  const btn=document.getElementById('submitRegBtn');
+  btn.disabled=true;btn.textContent='Submitting…';
+  try{
+    const res=await fetch(`${API}/api/registrations`,{
+      method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+token},
+      body:JSON.stringify({tournamentId:currentTourneyId,playerName:name,teamName:team,email,country:document.getElementById('rCountry').value,paymentMethod:selectedPayMethod,txId:document.getElementById('rTxId').value.trim()})
+    });
+    const data=await res.json();
+    if(!res.ok){st.textContent='❌ '+(data.error||'Registration failed.');st.className='f-status fail';btn.disabled=false;btn.textContent='Register Now';return;}
+    st.textContent='🎉 Registered successfully! Check your profile for details.';st.className='f-status ok';
+    setTimeout(closeModal,2000);
+    loadTournaments();
+  }catch{
+    st.textContent='⚠️ Server unreachable. Try again later.';st.className='f-status fail';
+    btn.disabled=false;btn.textContent='Register Now';
+  }
+  btn.disabled=false;btn.textContent='Register Now';
+}
+
+loadTournaments();
+</script>
+<script src="theme.js"></script>
+</body>
+</html>

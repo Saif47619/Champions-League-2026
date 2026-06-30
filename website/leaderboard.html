@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><script>
+(function(){
+  var t = localStorage.getItem('cl2026-theme') ||
+          ((window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light');
+  document.documentElement.setAttribute('data-theme', t);
+})();
+</script>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Leaderboard · Champions League 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;700;800;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --bg:#f5f4f0;--surface:#fff;--border:#e2e0d9;
+  --text:#111110;--muted:#6b6960;
+  --blue:#1a3fa8;--gold:#d4a017;
+  --nav:68px;--r:8px;--rl:14px;
+  --ease:.22s cubic-bezier(.4,0,.2,1);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+a{text-decoration:none;color:inherit}
+ul{list-style:none}
+
+/* NAV */
+.site-header{position:fixed;top:0;left:0;right:0;z-index:999;height:var(--nav);background:rgba(245,244,240,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+.nav-inner{max-width:1200px;margin:0 auto;padding:0 24px;height:100%;display:flex;align-items:center;justify-content:space-between}
+.logo{display:flex;align-items:center;gap:10px}
+.logo-icon{width:34px;height:34px;background:var(--blue);border-radius:50%;display:flex;align-items:center;justify-content:center}
+.logo-icon svg{width:16px;height:16px;fill:#fff}
+.logo-name{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:1.1rem;text-transform:uppercase;letter-spacing:.04em}
+.logo-name span{color:var(--gold)}
+.nav-links{display:flex;gap:4px}
+.nav-links a{padding:7px 15px;border-radius:6px;font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:.9rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);transition:var(--ease)}
+.nav-links a:hover{background:var(--border);color:var(--text)}
+.nav-links a.active{background:var(--blue);color:#fff}
+.burger{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:8px}
+.burger span{display:block;width:22px;height:2px;background:var(--text);border-radius:2px}
+
+/* PAGE HERO */
+.page{padding-top:var(--nav)}
+.page-hero{background:#111110;padding:60px 24px 50px}
+.page-hero .inner{max-width:1200px;margin:0 auto}
+.page-hero .label{font-family:'Barlow Condensed',sans-serif;font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:8px}
+.page-hero h1{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:clamp(2.4rem,6vw,5rem);text-transform:uppercase;color:#fff;line-height:1;margin-bottom:8px}
+.page-hero p{color:rgba(255,255,255,.55);font-size:1rem}
+
+/* SECTION */
+.section{max-width:1200px;margin:0 auto;padding:48px 24px 72px}
+.sec-label{font-family:'Barlow Condensed',sans-serif;font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--blue);margin-bottom:8px}
+.sec-title{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:clamp(1.8rem,4vw,2.4rem);text-transform:uppercase;margin-bottom:32px}
+
+/* LAYOUT GRID */
+.lb-layout{display:grid;grid-template-columns:1fr 380px;gap:32px;align-items:start}
+
+/* SUBMIT FORM CARD */
+.submit-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--rl);overflow:hidden;position:sticky;top:calc(var(--nav) + 24px)}
+.submit-card-head{background:#111110;padding:22px 24px}
+.submit-card-head h2{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:1.4rem;text-transform:uppercase;color:#fff;margin-bottom:4px}
+.submit-card-head p{color:rgba(255,255,255,.5);font-size:.85rem}
+.submit-card-body{padding:24px}
+.form-group{margin-bottom:18px}
+.form-group label{display:block;font-family:'Barlow Condensed',sans-serif;font-size:.78rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:7px}
+.form-group input{width:100%;padding:11px 14px;border:1.5px solid var(--border);border-radius:var(--r);font-family:'DM Sans',sans-serif;font-size:.95rem;color:var(--text);background:var(--bg);transition:border-color var(--ease),box-shadow var(--ease);outline:none}
+.form-group input:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(26,63,168,.1)}
+.form-group input::placeholder{color:#bbb}
+.btn-submit{width:100%;padding:13px 24px;background:var(--blue);color:#fff;border:none;border-radius:var(--r);font-family:'Barlow Condensed',sans-serif;font-size:1rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;transition:var(--ease);display:flex;align-items:center;justify-content:center;gap:8px}
+.btn-submit:hover{background:#1533c0;transform:translateY(-2px);box-shadow:0 6px 20px rgba(26,63,168,.35)}
+.btn-submit:active{transform:translateY(0)}
+.btn-clear{width:100%;margin-top:10px;padding:10px 24px;background:transparent;color:var(--muted);border:1.5px solid var(--border);border-radius:var(--r);font-family:'Barlow Condensed',sans-serif;font-size:.9rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;transition:var(--ease)}
+.btn-clear:hover{background:var(--bg);border-color:#c0bdb5;color:var(--text)}
+.form-msg{display:none;margin-top:14px;padding:10px 14px;border-radius:var(--r);font-size:.88rem;font-weight:500;text-align:center}
+.form-msg.success{background:rgba(22,163,74,.1);color:#15803d;border:1px solid rgba(22,163,74,.2)}
+.form-msg.error{background:rgba(220,38,38,.08);color:#b91c1c;border:1px solid rgba(220,38,38,.15)}
+.player-count{margin-top:20px;padding-top:16px;border-top:1px solid var(--border);text-align:center}
+.player-count span{font-family:'Barlow Condensed',sans-serif;font-size:2rem;font-weight:900;color:var(--blue);display:block;line-height:1}
+.player-count p{font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-top:3px}
+
+/* LEADERBOARD TABLE */
+.lb-wrap{background:var(--surface);border:1px solid var(--border);border-radius:var(--rl);overflow:hidden}
+.lb-head{background:#111110;padding:20px 24px;display:flex;align-items:center;justify-content:space-between}
+.lb-head h2{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:1.4rem;text-transform:uppercase;color:#fff}
+.lb-head .live-badge{display:flex;align-items:center;gap:6px;font-family:'Barlow Condensed',sans-serif;font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);border:1px solid rgba(212,160,23,.35);padding:4px 11px;border-radius:20px}
+.lb-head .live-badge::before{content:'';width:6px;height:6px;background:var(--gold);border-radius:50%;animation:blink 2s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+
+/* TABLE */
+.lb-table{width:100%;border-collapse:collapse}
+.lb-table thead tr{background:var(--bg);border-bottom:2px solid var(--border)}
+.lb-table thead th{padding:12px 20px;font-family:'Barlow Condensed',sans-serif;font-size:.75rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);text-align:left}
+.lb-table thead th.right{text-align:right}
+.lb-table thead th.center{text-align:center}
+.lb-table tbody tr{border-bottom:1px solid var(--border);transition:background var(--ease)}
+.lb-table tbody tr:last-child{border-bottom:none}
+.lb-table tbody tr:hover{background:#faf9f7}
+.lb-table tbody td{padding:14px 20px;font-size:.95rem;vertical-align:middle}
+.lb-table tbody td.right{text-align:right}
+.lb-table tbody td.center{text-align:center}
+
+/* RANK CELL */
+.rank-cell{display:flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;font-family:'Barlow Condensed',sans-serif;font-size:.95rem;font-weight:900;background:var(--bg);border:1.5px solid var(--border);color:var(--muted);flex-shrink:0}
+
+/* TOP ROW – highlighted gold */
+.lb-table tbody tr.top-player{background:linear-gradient(to right,rgba(212,160,23,.07),transparent)}
+.lb-table tbody tr.top-player:hover{background:linear-gradient(to right,rgba(212,160,23,.12),rgba(212,160,23,.04))}
+.top-player .rank-cell{background:var(--gold);border-color:var(--gold);color:#111;font-size:1.1rem}
+.top-player .player-name{color:var(--gold);font-weight:700}
+
+/* LootLocker badge */
+.ll-badge{display:inline-flex;align-items:center;gap:6px;font-family:'Barlow Condensed',sans-serif;font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#22c55e;border:1px solid rgba(34,197,94,.35);padding:4px 11px;border-radius:20px;margin-left:8px}
+.ll-badge::before{content:'';width:6px;height:6px;background:#22c55e;border-radius:50%;animation:blink 2s infinite}
+/* LootLocker sync section */
+.ll-section{margin-top:16px;padding:14px;background:rgba(34,197,94,.07);border:1px solid rgba(34,197,94,.2);border-radius:var(--r)}
+.ll-section p{font-size:.82rem;color:#15803d;margin-bottom:8px;font-weight:500}
+.ll-sync-btn{padding:8px 16px;background:#22c55e;color:#fff;border:none;border-radius:var(--r);font-family:'Barlow Condensed',sans-serif;font-size:.85rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;cursor:pointer;transition:var(--ease);display:flex;align-items:center;gap:6px;width:100%;justify-content:center}
+.ll-sync-btn:hover{background:#16a34a}
+.ll-status{font-size:.78rem;color:#6b6960;margin-top:6px;text-align:center;min-height:1em}
+
+.top-player-badge{display:inline-flex;align-items:center;gap:4px;font-family:'Barlow Condensed',sans-serif;font-size:.68rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;background:rgba(212,160,23,.15);color:var(--gold);padding:2px 8px;border-radius:20px;margin-left:8px;vertical-align:middle}
+
+/* SCORE CELL */
+.score-val{font-family:'Barlow Condensed',sans-serif;font-size:1.3rem;font-weight:900;color:var(--blue)}
+.top-player .score-val{color:var(--gold)}
+
+/* SCORE BAR */
+.score-bar-wrap{width:100%;background:var(--bg);border-radius:4px;height:6px;overflow:hidden;min-width:80px}
+.score-bar{height:100%;background:var(--blue);border-radius:4px;transition:width .6s cubic-bezier(.4,0,.2,1)}
+.top-player .score-bar{background:var(--gold)}
+
+/* MEDAL CELLS */
+.medal-1 .rank-cell{background:#d4a017;border-color:#d4a017;color:#111}
+.medal-2 .rank-cell{background:#9ca3af;border-color:#9ca3af;color:#fff}
+.medal-3 .rank-cell{background:#cd7c3a;border-color:#cd7c3a;color:#fff}
+
+/* EMPTY STATE */
+.lb-empty{padding:60px 24px;text-align:center}
+.lb-empty .empty-icon{font-size:3rem;margin-bottom:16px}
+.lb-empty h3{font-family:'Barlow Condensed',sans-serif;font-size:1.3rem;font-weight:700;text-transform:uppercase;margin-bottom:8px}
+.lb-empty p{color:var(--muted);font-size:.9rem}
+
+/* FOOTER */
+.site-footer{background:#111110;color:rgba(255,255,255,.45);text-align:center;padding:28px 24px;font-size:.85rem}
+.site-footer strong{color:#fff}
+.site-footer a{color:var(--gold)}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  .lb-layout{grid-template-columns:1fr}
+  .submit-card{position:static}
+}
+@media(max-width:700px){
+  .burger{display:flex}
+  .nav-links{display:none;position:fixed;top:var(--nav);left:0;right:0;background:var(--surface);border-bottom:1px solid var(--border);flex-direction:column;padding:14px 20px 20px}
+  .nav-links.open{display:flex}
+  .nav-links a{padding:11px 14px;font-size:1rem}
+  .lb-table thead th:nth-child(4){display:none}
+  .lb-table tbody td:nth-child(4){display:none}
+}
+
+/* ANIMATION for new rows */
+@keyframes slideIn{
+  from{opacity:0;transform:translateX(-12px)}
+  to{opacity:1;transform:translateX(0)}
+}
+.row-enter{animation:slideIn .35s ease both}
+
+/* ── CHATBOT ── */
+#chat-bubble{position:fixed;bottom:28px;right:28px;z-index:10000;display:flex;flex-direction:column;align-items:flex-end;gap:12px}
+#chat-toggle{width:56px;height:56px;border-radius:50%;background:var(--blue);color:#fff;border:none;cursor:pointer;box-shadow:0 4px 20px rgba(26,63,168,.45);display:flex;align-items:center;justify-content:center;transition:transform .2s,box-shadow .2s}
+#chat-toggle:hover{transform:scale(1.08);}
+#chat-toggle svg{width:24px;height:24px;fill:#fff}
+#chat-window{width:340px;background:#fff;border-radius:16px;box-shadow:0 8px 40px rgba(0,0,0,.18);border:1px solid var(--border);display:none;flex-direction:column;overflow:hidden;max-height:480px}
+#chat-window.open{display:flex}
+#chat-head{background:#111110;padding:14px 16px;display:flex;align-items:center;gap:10px}
+.chat-avatar{width:36px;height:36px;border-radius:50%;background:var(--blue);display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0}
+.chat-info strong{display:block;color:#fff;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:.92rem;text-transform:uppercase;letter-spacing:.05em}
+.chat-info small{color:rgba(255,255,255,.45);font-size:.75rem}
+.chat-close{margin-left:auto;background:none;border:none;color:rgba(255,255,255,.5);cursor:pointer;font-size:1.2rem;padding:2px 6px}
+.chat-close:hover{color:#fff}
+#chat-msgs{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px;background:#f9f8f6}
+.cmsg{max-width:82%;padding:10px 13px;border-radius:12px;font-size:.88rem;line-height:1.5}
+.cmsg.bot{align-self:flex-start;background:#fff;border:1px solid #e2e0d9;border-radius:4px 12px 12px 12px;color:#111}
+.cmsg.usr{align-self:flex-end;background:var(--blue);color:#fff;border-radius:12px 12px 4px 12px}
+.cmsg.bot .csender{font-size:.7rem;color:#6b6960;margin-bottom:3px;font-weight:600;text-transform:uppercase;letter-spacing:.06em}
+.cquick-btns{display:flex;flex-wrap:wrap;gap:6px;padding:0 16px 12px}
+.cquick-btn{padding:5px 11px;border:1.5px solid var(--blue);border-radius:20px;font-size:.78rem;color:var(--blue);background:none;cursor:pointer;font-family:'DM Sans',sans-serif;transition:.2s}
+.cquick-btn:hover{background:var(--blue);color:#fff}
+#chat-irow{display:flex;padding:10px 12px;gap:8px;border-top:1px solid #e2e0d9;background:#fff}
+#chat-inp{flex:1;padding:9px 13px;border:1.5px solid #e2e0d9;border-radius:20px;font-family:'DM Sans',sans-serif;font-size:.88rem;outline:none;transition:border-color .2s}
+#chat-inp:focus{border-color:var(--blue)}
+#chat-sendbtn{width:36px;height:36px;border-radius:50%;background:var(--blue);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+#chat-sendbtn svg{width:15px;height:15px;fill:#fff}
+
+
+/* ── Dark mode: schedule/leaderboard form inputs ── */
+[data-theme="dark"] .form-group input,
+[data-theme="dark"] .form-group select,
+[data-theme="dark"] .form-group textarea {
+  background: var(--input-bg) !important;
+  border-color: var(--input-border) !important;
+  color: var(--input-text) !important;
+}
+[data-theme="dark"] .submit-card-head {
+  background: #010409;
+}
+[data-theme="dark"] .submit-card-body {
+  background: var(--surface);
+}
+[data-theme="dark"] .lb-row-gold,
+[data-theme="dark"] .lb-row-silver,
+[data-theme="dark"] .lb-row-bronze {
+  opacity: 0.9;
+}
+[data-theme="dark"] .legend {
+  color: var(--muted);
+}
+
+</style>
+<link rel="stylesheet" href="theme.css"/>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="nav-inner">
+    <a href="index.html" class="logo">
+      <div class="logo-icon"><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.6L22 9.6l-5 4.8 1.2 6.8L12 18l-6.2 3.2L7 14.4 2 9.6l7.1-1L12 2z"/></svg></div>
+      <span class="logo-name">CL <span>2026</span></span>
+    </a>
+    <button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+    <ul class="nav-links" id="nav">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="schedule.html">Schedule</a></li>
+      <li><a href="players.html">Players</a></li>
+      <li><a href="tournaments.html">Tournaments</a></li>
+      <li><a href="leaderboard.html" class="active">Leaderboard</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="signup.html">Sign Up</a></li>
+    </ul>
+  </div>
+</header>
+
+<main class="page">
+
+  <div class="page-hero">
+    <div class="inner">
+      <p class="label">Champions League 2026 · Live Rankings</p>
+      <h1>Leaderboard</h1>
+      <p>Track top performers in real time — sorted by score, updated instantly.</p>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="lb-layout">
+
+      <!-- LEADERBOARD TABLE -->
+      <div>
+        <p class="sec-label">Current Rankings</p>
+        <h2 class="sec-title">Top Scorers</h2>
+        <div class="lb-wrap">
+          <div class="lb-head">
+            <h2>Rankings</h2>
+            <div style="display:flex;gap:8px;align-items:center"><div class="live-badge">Live</div>
+          </div>
+          <table class="lb-table" id="lbTable">
+            <thead>
+              <tr>
+                <th class="center">#</th>
+                <th>Player</th>
+                <th class="right">Score</th>
+                <th>Performance</th>
+              </tr>
+            </thead>
+            <tbody id="lbBody">
+              <!-- Rows injected by JS -->
+            </tbody>
+          </table>
+          <div class="lb-empty" id="lbEmpty">
+            <div class="empty-icon">🏆</div>
+            <h3>No Players Yet</h3>
+            <p>Add the first player using the form to start the leaderboard!</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- SUBMIT FORM -->
+      <div class="submit-card">
+        <div class="submit-card-head">
+          <h2>Add Player</h2>
+          <p>Enter a name and score to join the rankings</p>
+        </div>
+        <div class="submit-card-body">
+          <div class="form-group">
+            <label for="playerName">Player Name</label>
+            <input type="text" id="playerName" placeholder="e.g. Kylian Mbappé" maxlength="40" autocomplete="off"/>
+          </div>
+          <div class="form-group">
+            <label for="playerScore">Score</label>
+            <input type="number" id="playerScore" placeholder="e.g. 2450" min="0" max="99999"/>
+          </div>
+          <button class="btn-submit" id="submitBtn">
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+            Add to Leaderboard
+          </button>
+          <button class="btn-clear" id="clearBtn">Clear All Players</button>
+          <div class="form-msg" id="formMsg"></div>
+          <div class="player-count">
+            <span id="playerCount">0</span>
+            <p>Players Registered</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</main>
+
+<footer class="site-footer">
+  <p>© 2026 <strong>Champions League 2026</strong>. All rights reserved. &nbsp;·&nbsp; <a href="contact.html">Contact Us</a></p>
+</footer>
+
+<script>
+const API = 'http://localhost:3000';
+const token = localStorage.getItem('cl2026_token');
+
+// ── Escape HTML ──
+function escapeHtml(str) {
+  return String(str).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+function showMsg(type, text) {
+  const el = document.getElementById('formMsg');
+  el.className = `form-msg ${type}`;
+  el.textContent = text;
+  el.style.display = 'block';
+  setTimeout(() => { el.style.display = 'none'; }, 3500);
+}
+
+// ── Render leaderboard from data array ──
+function renderLeaderboard(players, animate = false) {
+  const tbody = document.getElementById('lbBody');
+  const empty = document.getElementById('lbEmpty');
+  const table = document.getElementById('lbTable');
+  const countEl = document.getElementById('playerCount');
+
+  countEl.textContent = players.length;
+
+  if (!players.length) {
+    tbody.innerHTML = '';
+    empty.style.display = 'block';
+    table.style.display = 'none';
+    return;
+  }
+  empty.style.display = 'none';
+  table.style.display = 'table';
+  const topScore = players[0].score || 1;
+
+  tbody.innerHTML = players.map((p, i) => {
+    const rank = p.rank || i + 1;
+    const barWidth = Math.round((p.score / topScore) * 100);
+    let rowClass = '';
+    if (rank === 1) rowClass = 'top-player medal-1';
+    else if (rank === 2) rowClass = 'medal-2';
+    else if (rank === 3) rowClass = 'medal-3';
+    const medal = rank === 1 ? '🥇' : rank === 2 ? '🥈' : rank === 3 ? '🥉' : '';
+    const topBadge = rank === 1 ? '<span class="top-player-badge">⭐ Leader</span>' : '';
+    return `<tr class="${rowClass}${animate?' row-enter':''}">
+      <td class="center"><div class="rank-cell">${medal || rank}</div></td>
+      <td><span class="player-name">${escapeHtml(p.name)}</span>${topBadge}</td>
+      <td>${p.game||'—'}</td>
+      <td class="right"><span class="score-val">${Number(p.score).toLocaleString()}</span></td>
+      <td><div class="score-bar-wrap"><div class="score-bar" style="width:${barWidth}%"></div></div></td>
+    </tr>`;
+  }).join('');
+}
+
+// ── Load from backend or localStorage fallback ──
+async function loadLeaderboard() {
+  try {
+    const res = await fetch(`${API}/leaderboard`);
+    const data = await res.json();
+    renderLeaderboard(data);
+  } catch {
+    // fallback to localStorage
+    try {
+      const raw = localStorage.getItem('cl2026_leaderboard');
+      const local = raw ? JSON.parse(raw) : [];
+      const sorted = local.sort((a,b) => b.score - a.score).map((p,i) => ({...p, rank: i+1, game: p.game||'—'}));
+      renderLeaderboard(sorted);
+    } catch { renderLeaderboard([]); }
+  }
+}
+
+// ── Submit score ──
+document.getElementById('submitBtn').addEventListener('click', async () => {
+  const nameInput = document.getElementById('playerName');
+  const scoreInput = document.getElementById('playerScore');
+  const gameInput = document.getElementById('playerGame');
+  const name = nameInput.value.trim();
+  const scoreRaw = scoreInput.value.trim();
+  const game = gameInput ? gameInput.value.trim() : 'General';
+
+  if (!name) { showMsg('error', 'Please enter a player name.'); nameInput.focus(); return; }
+  if (!scoreRaw || isNaN(Number(scoreRaw))) { showMsg('error', 'Please enter a valid score.'); scoreInput.focus(); return; }
+  const score = parseInt(scoreRaw, 10);
+  if (score < 0) { showMsg('error', 'Score cannot be negative.'); return; }
+
+  try {
+    const headers = { 'Content-Type': 'application/json' };
+    if (token) headers['Authorization'] = 'Bearer ' + token;
+    const res = await fetch(`${API}/leaderboard`, {
+      method: 'POST', headers,
+      body: JSON.stringify({ name, score, game: game || 'General' })
+    });
+    if (res.ok) {
+      showMsg('success', `${name} added with score ${score.toLocaleString()}!`);
+      nameInput.value = ''; scoreInput.value = '';
+      if (gameInput) gameInput.value = '';
+      loadLeaderboard();
+      return;
+    }
+  } catch {}
+
+  // fallback localStorage
+  const raw = localStorage.getItem('cl2026_leaderboard');
+  const local = raw ? JSON.parse(raw) : [];
+  local.push({ name, score, game: game||'General', addedAt: Date.now() });
+  localStorage.setItem('cl2026_leaderboard', JSON.stringify(local));
+  showMsg('success', `${name} added locally (backend offline).`);
+  nameInput.value = ''; scoreInput.value = '';
+  loadLeaderboard();
+});
+
+['playerName','playerScore'].forEach(id => {
+  const el = document.getElementById(id);
+  if (el) el.addEventListener('keydown', e => { if (e.key === 'Enter') document.getElementById('submitBtn').click(); });
+});
+
+document.getElementById('clearBtn').addEventListener('click', async () => {
+  if (!confirm('Clear all leaderboard entries?')) return;
+  localStorage.removeItem('cl2026_leaderboard');
+  showMsg('success', 'Leaderboard cleared locally.');
+  loadLeaderboard();
+});
+
+document.getElementById('burger').addEventListener('click', () => document.getElementById('nav').classList.toggle('open'));
+
+// ── Game filter ──
+const gameFilterEl = document.getElementById('gameFilter');
+if (gameFilterEl) {
+  gameFilterEl.addEventListener('change', loadLeaderboard);
+}
+
+// ── Init ──
+loadLeaderboard();
+</script>
+<script src="theme.js"></script>
+
+<script>
+(function(){
+  const u=JSON.parse(localStorage.getItem('cl2026_user')||'null');
+  if(!u)return;
+  document.querySelectorAll('.nav-links a[href="signup.html"],.nav-links a[href="login.html"]').forEach(a=>{
+    a.parentElement.innerHTML=`<a href="${u.role==='admin'?'admin.html':'profile.html'}">👤 ${u.name.split(' ')[0]}</a>`;
+  });
+})();
+const _lio=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.style.opacity='1';e.target.style.transform='none';_lio.unobserve(e.target);}});
+},{threshold:0.08});
+document.querySelectorAll('.lb-row,.submit-card,.tbl-wrap,.lb-wrap').forEach((el,i)=>{
+  el.style.opacity='0';el.style.transform='translateY(16px)';el.style.transition=`opacity .5s ${i*.05}s ease,transform .5s ${i*.05}s ease`;
+  _lio.observe(el);
+});
+</script>
+</body>
+</html>
